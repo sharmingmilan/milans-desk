@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Milan's Desk</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --bg-2: #ebe6db;
+    --paper: #fffdf8;
+    --ink: #1c1915;
+    --muted: #5e584e;
+    --line: #ddd6c8;
+    --accent: #3d5a4c;
+    --accent-soft: #e4eee8;
+    --shadow: 0 1px 0 rgba(28,25,21,.04), 0 10px 28px rgba(28,25,21,.06);
+    --urgent: #8f3d2c;
+    --urgent-bg: #f8e6e0;
+    --blocked: #8a5a12;
+    --blocked-bg: #f8ecd4;
+    --active: #245c45;
+    --active-bg: #dceee4;
+    --open: #3d5278;
+    --open-bg: #e3e9f4;
+    --booked: #5b4578;
+    --booked-bg: #ece4f4;
+    --focus: #3d5a4c;
+  }
+  html[data-theme="dark"] {
+    --bg: #161512;
+    --bg-2: #1e1c18;
+    --paper: #22201b;
+    --ink: #f3efe6;
+    --muted: #b7b0a3;
+    --line: #3a362e;
+    --accent: #b7d4c4;
+    --accent-soft: #24352c;
+    --shadow: 0 1px 0 rgba(0,0,0,.2), 0 12px 28px rgba(0,0,0,.28);
+    --urgent: #f0b2a4;
+    --urgent-bg: #3d2620;
+    --blocked: #f0d19a;
+    --blocked-bg: #3a2e18;
+    --active: #b7e0c8;
+    --active-bg: #1d3328;
+    --open: #c5d2ee;
+    --open-bg: #232a3a;
+    --booked: #dcc8f0;
+    --booked-bg: #2e2640;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, var(--bg-2), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; }
+  header.top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+  .kicker {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-weight: 600;
+    font-size: clamp(34px, 6vw, 56px);
+    letter-spacing: -0.03em;
+    margin: 0;
+    line-height: .95;
+  }
+  .sub {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+  }
+  .theme-btn, .lens, .tool-btn {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .theme-btn { padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+  .theme-btn:hover, .lens:hover, .tool-btn:hover { border-color: var(--accent); }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .lenses { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lens { padding: 8px 13px; font-size: 14px; }
+  .lens[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+  }
+  html[data-theme="dark"] .lens[aria-pressed="true"] { color: #142019; }
+  .search {
+    width: min(280px, 100%);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .search:focus, .lens:focus-visible, .theme-btn:focus-visible, .tool-btn:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .tool-btn { padding: 6px 11px; font-size: 13px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .stat {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+  }
+  .stat b {
+    display: block;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .stat span {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  details.branch {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.branch[hidden] { display: none; }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 18px 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .branch-title { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .branch-note {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .chev {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    transition: transform .15s ease;
+    margin-top: 4px;
+  }
+  details[open] .chev { transform: rotate(90deg); }
+  .items { padding: 0 12px 12px; display: grid; gap: 8px; }
+  article.item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 12px 11px;
+    background: color-mix(in srgb, var(--bg) 55%, var(--paper));
+  }
+  article.item[hidden] { display: none; }
+  .item-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  h3 { margin: 0; font-size: 17px; font-weight: 600; }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+  .pill {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+  .pill.urgent { color: var(--urgent); background: var(--urgent-bg); }
+  .pill.blocked { color: var(--blocked); background: var(--blocked-bg); }
+  .pill.active { color: var(--active); background: var(--active-bg); }
+  .pill.open { color: var(--open); background: var(--open-bg); }
+  .pill.booked { color: var(--booked); background: var(--booked-bg); }
+  .when {
+    margin: 3px 0 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .item p { margin: 8px 0 0; font-size: 15px; }
+  .item ul { margin: 8px 0 0; padding-left: 18px; }
+  .item li { margin: 3px 0; font-size: 15px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em;
+    background: var(--bg-2);
+    border-radius: 5px;
+    padding: 0 4px;
+  }
+  .lenses-on-item {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .tag {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+  .empty {
+    display: none;
+    margin-top: 8px;
+    padding: 22px;
+    border: 1px dashed var(--line);
+    border-radius: 16px;
+    color: var(--muted);
+    text-align: center;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .empty.show { display: block; }
+  footer {
+    margin-top: 22px;
+    color: var(--muted);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  @media (max-width: 820px) {
+    .grid, .controls { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    header.top { align-items: flex-start; flex-direction: column; }
+    .search { width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .wrap { width: min(1120px, calc(100% - 20px)); padding-top: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chev { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <p class="kicker">Personal overview</p>
+        <h1>Milan's Desk</h1>
+        <p class="sub">Personal overview · Updated Dec 26, 2026</p>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">Dark mode</button>
+    </header>
+
+    <div class="controls">
+      <div class="lenses" role="group" aria-label="Lens filters">
+        <button class="lens" type="button" data-lens="all" aria-pressed="true">All</button>
+        <button class="lens" type="button" data-lens="focus" aria-pressed="false">Focus Today (Deadlines)</button>
+        <button class="lens" type="button" data-lens="budget" aria-pressed="false">Budget</button>
+        <button class="lens" type="button" data-lens="infra" aria-pressed="false">Infra &amp; Sites</button>
+      </div>
+      <label>
+        <span class="kicker" style="position:absolute;left:-9999px">Search</span>
+        <input class="search" id="search" type="search" placeholder="Search the desk" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="toolbar">
+      <span id="count">Showing all items</span>
+      <span>
+        <button class="tool-btn" id="expandAll" type="button">Expand all</button>
+        <button class="tool-btn" id="collapseAll" type="button">Collapse all</button>
+      </span>
+    </div>
+
+    <div class="stats" aria-label="Status counts">
+      <div class="stat"><b data-count="urgent">0</b><span>Urgent</span></div>
+      <div class="stat"><b data-count="blocked">0</b><span>Blocked</span></div>
+      <div class="stat"><b data-count="active">0</b><span>Active</span></div>
+      <div class="stat"><b data-count="open">0</b><span>Open</span></div>
+      <div class="stat"><b data-count="booked">0</b><span>Booked</span></div>
+    </div>
+
+    <main class="grid" id="grid">
+      <details class="branch" open data-branch="now">
+        <summary>
+          <div>
+            <h2 class="branch-title">Now / Urgent Admin</h2>
+            <p class="branch-note">This weekend and the next few days</p>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="items">
+          <article class="item" data-status="urgent" data-lenses="focus budget" data-search="asta boxes shipping rpv 90275 issaquah 98029 pirate ship ups ground freight tsi craters freighters weight length girth">
+            <div class="item-head">
+              <div>
+                <h3>Asta's Boxes Shipping</h3>
+                <p class="when">Dec 26–28</p>
+              </div>
+              <div class="pills"><span class="pill urgent">Urgent</span></div>
+            </div>
+            <p>RPV (<code>90275</code>) → Issaquah, WA (<code>98029</code>). Pirate Ship UPS Ground beats freight: about $175 for 5 Large boxes, or about $450 for 11 boxes, vs. $1,912 TSI and $2,148 Craters &amp; Freighters.</p>
+            <ul>
+              <li>Keep each box under 50 lb.</li>
+              <li>Keep length + girth at or under 105 in.</li>
+              <li><code>24×20×20</code> is safe at 104 in. <code>24×20×21</code> hits 106 in and adds about $42 per box.</li>
+            </ul>
+            <div class="lenses-on-item"><span class="tag">Focus Today</span><span class="tag">Budget</span></div>
+          </article>
+
+          <article class="item" data-status="urgent" data-lenses="focus" data-search="bayone timesheet due dec 27 week ending">
+            <div class="item-head">
+              <div>
+                <h3>BayOne Timesheet</h3>
+                <p class="when">Due Dec 27</p>
+              </div>
+              <div class="pills"><span class="pill urgent">Urgent</span></div>
+            </div>
+            <p>Submit the timesheet for the week ending Dec 27, 2026.</p>
+            <div class="lenses-on-item"><span class="tag">Focus Today</span></div>
+          </article>
+
+          <article class="item" data-status="open" data-lenses="" data-search="ecovacs deebot t90 pro omni warranty proof of purchase serial label photo contact">
+            <div class="item-head">
+              <div>
+                <h3>Ecovacs DEEBOT T90 Pro Omni Warranty</h3>
+                <p class="when">Waiting on a reply</p>
+              </div>
+              <div class="pills"><span class="pill open">Open</span></div>
+            </div>
+            <p>Reply with proof of purchase, a serial label photo, and contact info.</p>
+          </article>
+
+          <article class="item" data-status="open" data-lenses="focus" data-search="dmv real id document change flagged dec 24">
+            <div class="item-head">
+              <div>
+                <h3>DMV REAL ID</h3>
+                <p class="when">Flagged Dec 24</p>
+              </div>
+              <div class="pills"><span class="pill open">Open</span></div>
+            </div>
+            <p>Review the uploaded document change flagged Dec 24.</p>
+            <div class="lenses-on-item"><span class="tag">Focus Today</span></div>
+          </article>
+
+          <article class="item" data-status="active" data-lenses="focus" data-search="car check-in daily capture organizer calendar tasks">
+            <div class="item-head">
+              <div>
+                <h3>Car Check-In &amp; Daily Capture</h3>
+                <p class="when">Ongoing</p>
+              </div>
+              <div class="pills"><span class="pill active">Active</span></div>
+            </div>
+            <p>Five-minute car organizer workflow for calendar and tasks.</p>
+            <div class="lenses-on-item"><span class="tag">Focus Today</span></div>
+          </article>
+        </div>
+      </details>
+
+      <details class="branch" open data-branch="jobs">
+        <summary>
+          <div>
+            <h2 class="branch-title">Full-Time Job Search</h2>
+            <p class="branch-note">Leads, automation, and prep sites</p>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="items">
+          <article class="item" data-status="active" data-lenses="" data-search="active leads inbox linkedin snap phone screen senior bi engineer r0046906 resume drafts gmail">
+            <div class="item-head">
+              <div>
+                <h3>Active Leads &amp; Inbox</h3>
+                <p class="when">LinkedIn message Dec 24</p>
+              </div>
+              <div class="pills"><span class="pill active">Active</span></div>
+            </div>
+            <ul>
+              <li>Unread LinkedIn message from Dec 24.</li>
+              <li>Snap phone screen thread.</li>
+              <li>Senior BI Engineer (<code>R0046906</code>) thread.</li>
+              <li>4 unsent resume drafts in Gmail.</li>
+            </ul>
+          </article>
+
+          <article class="item" data-status="blocked" data-lenses="infra" data-search="automation repos mass-apply pr 39 daily scan failed dec 24 25 github">
+            <div class="item-head">
+              <div>
+                <h3>Automation &amp; Repos</h3>
+                <p class="when">Daily scan failed Dec 24–25</p>
+              </div>
+              <div class="pills"><span class="pill blocked">Blocked</span></div>
+            </div>
+            <p><code>mass-apply</code> repo: PR #39 is open. The daily scan failed Dec 24–25.</p>
+            <div class="lenses-on-item"><span class="tag">Infra &amp; Sites</span></div>
+          </article>
+
+          <article class="item" data-status="active" data-lenses="infra" data-search="study prep sites ultimatejobassist ultimatejobassist-v2 dream-job-study-guide-by-milan netlify">
+            <div class="item-head">
+              <div>
+                <h3>Study &amp; Prep Sites</h3>
+                <p class="when">Netlify</p>
+              </div>
+              <div class="pills"><span class="pill active">Active</span></div>
+            </div>
+            <p><code>ultimatejobassist</code>, <code>ultimatejobassist-v2</code>, and <code>dream-job-study-guide-by-milan</code>.</p>
+            <div class="lenses-on-item"><span class="tag">Infra &amp; Sites</span></div>
+          </article>
+        </div>
+      </details>
+
+      <details class="branch" open data-branch="housing">
+        <summary>
+          <div>
+            <h2 class="branch-title">Housing Search</h2>
+            <p class="branch-note">Budget target: under $2,400/mo — buy, housemate, or move</p>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="items">
+          <article class="item" data-status="active" data-lenses="budget" data-search="data alerts la housing data google sheet redfin rpv rolling hills estates">
+            <div class="item-head">
+              <div>
+                <h3>Data &amp; Alerts</h3>
+                <p class="when">Target under $2,400/mo</p>
+              </div>
+              <div class="pills"><span class="pill active">Active</span></div>
+            </div>
+            <p><code>LA Housing Data</code> Google Sheet, plus Redfin alerts for RPV and Rolling Hills Estates.</p>
+            <div class="lenses-on-item"><span class="tag">Budget</span></div>
+          </article>
+
+          <article class="item" data-status="active" data-lenses="budget infra" data-search="repos sites la-housing-search github la-housing-deck la-housing-photo-test netlify">
+            <div class="item-head">
+              <div>
+                <h3>Repos &amp; Sites</h3>
+                <p class="when">GitHub and Netlify</p>
+              </div>
+              <div class="pills"><span class="pill active">Active</span></div>
+            </div>
+            <p><code>la-housing-search</code> on GitHub. <code>la-housing-deck</code> and <code>la-housing-photo-test</code> on Netlify.</p>
+            <div class="lenses-on-item"><span class="tag">Budget</span><span class="tag">Infra &amp; Sites</span></div>
+          </article>
+        </div>
+      </details>
+
+      <details class="branch" open data-branch="catering">
+        <summary>
+          <div>
+            <h2 class="branch-title">Mom's Catering Website</h2>
+            <p class="branch-note">Mamta's Menu</p>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="items">
+          <article class="item" data-status="blocked" data-lenses="infra" data-search="repo ci mamtas-menu-catering pr 1 build/sheet-fed-site main github actions billing runners">
+            <div class="item-head">
+              <div>
+                <h3>Repo &amp; CI</h3>
+                <p class="when">CI fails in about 8 seconds</p>
+              </div>
+              <div class="pills"><span class="pill blocked">Blocked</span></div>
+            </div>
+            <p><code>mamtas-menu-catering</code> PR #1 (<code>build/sheet-fed-site</code> → <code>main</code>). CI fails because GitHub Actions billing is refusing runners. This is not a code bug.</p>
+            <div class="lenses-on-item"><span class="tag">Infra &amp; Sites</span></div>
+          </article>
+
+          <article class="item" data-status="open" data-lenses="infra" data-search="google sheet feed mamta's menu test apps script not attached">
+            <div class="item-head">
+              <div>
+                <h3>Google Sheet Feed</h3>
+                <p class="when">Apps Script not attached</p>
+              </div>
+              <div class="pills"><span class="pill open">Open</span></div>
+            </div>
+            <p><code>Mamta's Menu TEST</code> — Apps Script is not attached to the TEST sheet yet.</p>
+            <div class="lenses-on-item"><span class="tag">Infra &amp; Sites</span></div>
+          </article>
+
+          <article class="item" data-status="active" data-lenses="infra budget" data-search="deploys credits mamtas-menu.netlify.app team-login gated october mamtas-menu-samples.netlify.app public mockup netlify monthly credits 75%">
+            <div class="item-head">
+              <div>
+                <h3>Deploys &amp; Credits</h3>
+                <p class="when">Credits as of Dec 25</p>
+              </div>
+              <div class="pills"><span class="pill active">Active</span></div>
+            </div>
+            <ul>
+              <li><code>mamtas-menu.netlify.app</code> is the team-login gated October copy. Keep it gated until it is replaced.</li>
+              <li><code>mamtas-menu-samples.netlify.app</code> is the public mockup.</li>
+              <li>Netlify monthly credits are at 75%.</li>
+            </ul>
+            <div class="lenses-on-item"><span class="tag">Infra &amp; Sites</span><span class="tag">Budget</span></div>
+          </article>
+        </div>
+      </details>
+
+      <details class="branch" open data-branch="health">
+        <summary>
+          <div>
+            <h2 class="branch-title">Health, Daily Life &amp; Tech Stack</h2>
+            <p class="branch-note">Appointments, personal sites, and connectors</p>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="items">
+          <article class="item" data-status="open" data-lenses="" data-search="health insurance appointments physical contacts glasses">
+            <div class="item-head">
+              <div>
+                <h3>Health Insurance &amp; Appointments</h3>
+                <p class="when">Not booked yet</p>
+              </div>
+              <div class="pills"><span class="pill open">Open</span></div>
+            </div>
+            <p>Get insurance sorted. Book a comprehensive physical, contacts, and new glasses.</p>
+          </article>
+
+          <article class="item" data-status="active" data-lenses="infra" data-search="personal sites workout-portal-m7k2 model-3-premium-rwd-playbook netlify">
+            <div class="item-head">
+              <div>
+                <h3>Personal Sites</h3>
+                <p class="when">Netlify</p>
+              </div>
+              <div class="pills"><span class="pill active">Active</span></div>
+            </div>
+            <p><code>workout-portal-m7k2</code> and <code>model-3-premium-rwd-playbook</code>.</p>
+            <div class="lenses-on-item"><span class="tag">Infra &amp; Sites</span></div>
+          </article>
+
+          <article class="item" data-status="active" data-lenses="infra" data-search="connected stack gmail google drive github netlify">
+            <div class="item-head">
+              <div>
+                <h3>Connected Stack</h3>
+                <p class="when">Live</p>
+              </div>
+              <div class="pills"><span class="pill active">Active</span></div>
+            </div>
+            <p>Gmail, Google Drive, GitHub, and Netlify.</p>
+            <div class="lenses-on-item"><span class="tag">Infra &amp; Sites</span></div>
+          </article>
+
+          <article class="item" data-status="open" data-lenses="infra" data-search="next connectors google calendar supabase finance plaid installed sign-in imessage texting">
+            <div class="item-head">
+              <div>
+                <h3>Next Connectors</h3>
+                <p class="when">Not connected yet</p>
+              </div>
+              <div class="pills"><span class="pill open">Open</span></div>
+            </div>
+            <p>Google Calendar, Supabase, Finance (Plaid — installed, needs sign-in), and iMessage texting.</p>
+            <div class="lenses-on-item"><span class="tag">Infra &amp; Sites</span></div>
+          </article>
+        </div>
+      </details>
+
+      <details class="branch" open data-branch="travel">
+        <summary>
+          <div>
+            <h2 class="branch-title">Travel</h2>
+            <p class="branch-note">Costa Rica and travel sites</p>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="items">
+          <article class="item" data-status="booked open" data-lenses="budget" data-search="costa rica feb 26 mar 7 2027 round-trip lax lir flights booked refundable main economy 833.67 hotel rental car">
+            <div class="item-head">
+              <div>
+                <h3>Costa Rica (Feb 26 – Mar 7, 2027)</h3>
+                <p class="when">Flights booked · hotel and car open</p>
+              </div>
+              <div class="pills"><span class="pill booked">Booked</span><span class="pill open">Open</span></div>
+            </div>
+            <p>Round-trip LAX ↔ LIR flights are booked (refundable Main economy, $833.67). Hotel and rental car are still open.</p>
+            <div class="lenses-on-item"><span class="tag">Budget</span></div>
+          </article>
+
+          <article class="item" data-status="active" data-lenses="infra" data-search="travel sites travel-nerd toronto-trip netlify">
+            <div class="item-head">
+              <div>
+                <h3>Travel Sites</h3>
+                <p class="when">Netlify</p>
+              </div>
+              <div class="pills"><span class="pill active">Active</span></div>
+            </div>
+            <p><code>travel-nerd</code> and <code>toronto-trip</code>.</p>
+            <div class="lenses-on-item"><span class="tag">Infra &amp; Sites</span></div>
+          </article>
+        </div>
+      </details>
+    </main>
+
+    <p class="empty" id="empty">Nothing on the desk matches that filter.</p>
+
+    <footer>
+      Six areas: Now / Urgent Admin, Full-Time Job Search, Housing Search, Mom's Catering Website, Health / Daily Life / Tech Stack, and Travel. Street addresses, confirmation codes, personal emails, and phone numbers are left off this page.
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  var search = document.getElementById("search");
+  var count = document.getElementById("count");
+  var empty = document.getElementById("empty");
+  var lens = "all";
+  var branches = Array.prototype.slice.call(document.querySelectorAll("details.branch"));
+  var items = Array.prototype.slice.call(document.querySelectorAll("article.item"));
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    var dark = theme === "dark";
+    themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    try { localStorage.setItem("milans-desk-theme", theme); } catch (e) {}
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem("milans-desk-theme"); } catch (e) {}
+  if (saved === "dark" || saved === "light") applyTheme(saved);
+  else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+
+  themeBtn.addEventListener("click", function () {
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  function matchesLens(item) {
+    if (lens === "all") return true;
+    var tags = (item.getAttribute("data-lenses") || "").split(/\s+/);
+    return tags.indexOf(lens) !== -1;
+  }
+
+  function matchesSearch(item) {
+    var q = search.value.trim().toLowerCase();
+    if (!q) return true;
+    var hay = ((item.getAttribute("data-search") || "") + " " + item.textContent).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function refreshCounts() {
+    var tallies = { urgent: 0, blocked: 0, active: 0, open: 0, booked: 0 };
+    items.forEach(function (item) {
+      if (item.hidden) return;
+      (item.getAttribute("data-status") || "").split(/\s+/).forEach(function (s) {
+        if (tallies[s] !== undefined) tallies[s] += 1;
+      });
+    });
+    Object.keys(tallies).forEach(function (k) {
+      var el = document.querySelector('[data-count="' + k + '"]');
+      if (el) el.textContent = String(tallies[k]);
+    });
+  }
+
+  function applyFilters() {
+    var shown = 0;
+    branches.forEach(function (branch) {
+      var visible = 0;
+      Array.prototype.forEach.call(branch.querySelectorAll("article.item"), function (item) {
+        var ok = matchesLens(item) && matchesSearch(item);
+        item.hidden = !ok;
+        if (ok) { visible += 1; shown += 1; }
+      });
+      branch.hidden = visible === 0;
+      if (visible > 0 && (lens !== "all" || search.value.trim())) branch.open = true;
+    });
+    empty.classList.toggle("show", shown === 0);
+    var label = shown === 1 ? "1 item" : shown + " items";
+    var lensName = lens === "all" ? "all lenses" : (lens === "focus" ? "Focus Today" : lens === "budget" ? "Budget" : "Infra & Sites");
+    count.textContent = "Showing " + label + " · " + lensName;
+    refreshCounts();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".lens"), function (btn) {
+    btn.addEventListener("click", function () {
+      lens = btn.getAttribute("data-lens");
+      Array.prototype.forEach.call(document.querySelectorAll(".lens"), function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      applyFilters();
+    });
+  });
+
+  search.addEventListener("input", applyFilters);
+  document.getElementById("expandAll").addEventListener("click", function () {
+    branches.forEach(function (b) { if (!b.hidden) b.open = true; });
+  });
+  document.getElementById("collapseAll").addEventListener("click", function () {
+    branches.forEach(function (b) { b.open = false; });
+  });
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>
