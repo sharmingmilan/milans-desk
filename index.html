@@ -13,9 +13,9 @@
 // The page draws whatever is in here; nothing on screen exists that is not in this file.
 window.DESK_DATA = {
   me: "P. Ass",
-  updated: "2026-12-27T07:56", // add a time when known: "2026-12-26T08:02"
-  today: { label: "Today", text: "Timesheet due" },
-  next: { label: "Next", when: "Mon 8:45 PM", what: "Example event" },
+  updated: "2026-12-28T08:05", // add a time when known: "2026-12-26T08:02"
+  today: { label: "Today", text: "Ship 5 boxes" },
+  next: { label: "Next", when: "Mon 12:00 PM", what: "Ship 5 boxes (Pirate Ship)" },
   // status: "stuck" | "due" | "talking" | undefined (fine)
   areas: [
     { name: "Jobs", items: [
@@ -31,7 +31,8 @@ window.DESK_DATA = {
       { name: "Insurance", tags: ["Health"] } ] },
     { name: "Home", items: [
       { name: "Ship boxes", tags: ["Focus", "Budget"], status: "talking", tag: "Talking about" },
-      { name: "Vacuum claim" },
+      { name: "Rent", tags: ["Budget"], status: "due", tag: "Due Jan 1", by: "2027-01-01" },
+      { name: "Vacuum claim", status: "due", tag: "Ecovacs waiting on reply" },
       { name: "Listings", tags: ["Sites", "Budget"] },
       { name: "Budget", tags: ["Budget"] } ] },
     { name: "Health", items: [
@@ -47,7 +48,7 @@ window.DESK_DATA = {
   links: [],
   // bottom section: what is stuck, in words. `node` is the map item it belongs to.
   stuck: [
-    { title: "Job scan", detail: "Last failed Dec 26", node: "Job scan" },
+    { title: "Job scan", detail: "Failed again Dec 28 (Mac scan)", node: "Job scan" },
     { title: "Mom's site", detail: "Netlify credits out, CI failing", node: "Billing" }
   ]
 };
