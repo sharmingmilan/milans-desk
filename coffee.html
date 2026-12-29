@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee Gear Shortlist — Dec 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --bg: #050608;
+    --surface: #101215;
+    --surface-2: #161a1f;
+    --border: #2c323b;
+    --border-strong: #59616b;
+    --text: #f4f6f8;
+    --muted: #b7c0ca;
+    --dim: #8a94a0;
+    --accent: #ff5a36;
+    --rec-bg: rgba(46, 160, 67, 0.14);
+    --rec-border: rgba(63, 185, 80, 0.55);
+    --rec-text: #7ee787;
+    --alt-bg: rgba(210, 153, 34, 0.14);
+    --alt-border: rgba(210, 153, 34, 0.55);
+    --alt-text: #e3b341;
+    --skip-bg: rgba(139, 148, 158, 0.08);
+    --skip-text: #8b949e;
+    --link: #79c0ff;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 20px 20px 64px;
+  }
+  header.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .title-block h1 {
+    margin: 0 0 4px;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+  }
+  .title-block p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 22px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 17px;
+  }
+  .back-btn:hover, .back-btn:focus-visible {
+    background: var(--text);
+    color: #090a0c;
+    outline: none;
+  }
+
+  /* Pure CSS Tabs (no external or inline JS needed) */
+  .tab-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tab-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .tab-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 22px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 17px;
+    cursor: pointer;
+    user-select: none;
+  }
+  #tab-all:checked ~ .tab-nav label[for="tab-all"],
+  #tab-picks:checked ~ .tab-nav label[for="tab-picks"],
+  #tab-shortlist:checked ~ .tab-nav label[for="tab-shortlist"] {
+    background: var(--text);
+    color: #090a0c;
+    border-color: var(--text);
+  }
+  #tab-picks:checked ~ .panel-shortlist { display: none; }
+  #tab-shortlist:checked ~ .panel-picks { display: none; }
+
+  .section-heading {
+    font-size: 22px;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-picks { margin-bottom: 34px; }
+  .setups-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  @media (min-width: 1180px) {
+    .setups-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .setup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  .setup-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .setup-head h3 {
+    margin: 0 0 4px;
+    font-size: 19px;
+  }
+  .setup-sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .setup-total-pill {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .total-num {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--rec-text);
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .setup-card .table-wrap {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .shortlist-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .setup-table th, .setup-table td {
+    padding: 10px 8px;
+    font-size: 15px;
+  }
+  .setup-table tfoot td {
+    border-bottom: 0;
+    border-top: 2px solid var(--border-strong);
+    padding-top: 12px;
+    font-weight: 700;
+  }
+  .num, .price-cell {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .total-val {
+    color: var(--rec-text);
+    font-size: 17px;
+  }
+  .muted { color: var(--dim); font-weight: 400; font-size: 13px; }
+  .cat-cell { white-space: nowrap; color: var(--muted); font-weight: 600; font-size: 15px; }
+  .why-text { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .specs-cell, .pros-cell, .cons-cell { min-width: 210px; font-size: 15px; color: #dde3ea; }
+
+  .row-rec { background: rgba(46, 160, 67, 0.08); }
+  .row-skip td { color: var(--skip-text); }
+  .row-skip .prod-cell strong { color: #9ea7b3; }
+
+  .inline-link {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    padding: 4px 0;
+  }
+  .inline-link:hover, .inline-link:focus-visible {
+    text-decoration: underline;
+  }
+  .open-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 14px;
+    background: var(--surface-2);
+    color: var(--link);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .open-btn:hover, .open-btn:focus-visible {
+    background: var(--link);
+    color: #050608;
+    border-color: var(--link);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid var(--border-strong);
+  }
+  .badge.rec {
+    background: var(--rec-bg);
+    border-color: var(--rec-border);
+    color: var(--rec-text);
+  }
+  .badge.alt {
+    background: var(--alt-bg);
+    border-color: var(--alt-border);
+    color: var(--alt-text);
+  }
+  .badge.skip {
+    background: var(--skip-bg);
+    border-color: var(--border);
+    color: var(--skip-text);
+  }
+  .badge.neutral {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  .notes-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .notes-box h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+  }
+  .notes-box ul {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+  .notes-box li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>☕ Coffee Gear Shortlist — Dec 2026</h1>
+        <p>Espresso, AeroPress &amp; pour-over: reliable grind dial-in, V60 set + scale, and ±1°F gooseneck kettle.</p>
+      </div>
+      <a class="back-btn" href="index.html">← Back to Desk</a>
+    </header>
+
+    <input class="tab-radio" type="radio" name="view" id="tab-all" checked>
+    <input class="tab-radio" type="radio" name="view" id="tab-picks">
+    <input class="tab-radio" type="radio" name="view" id="tab-shortlist">
+
+    <nav class="tab-nav" aria-label="View sections">
+      <label class="tab-label" for="tab-all">All (Picks + Shortlist)</label>
+      <label class="tab-label" for="tab-picks">★ Picks &amp; Totals</label>
+      <label class="tab-label" for="tab-shortlist">📋 Full Shortlist (17)</label>
+    </nav>
+
+    <div class="panel-picks">
+      <h2 class="section-heading">★ Recommended Setups &amp; Totals</h2>
+      <div class="setups-grid">
+        
+    <section class="setup-card">
+      <div class="setup-head">
+        <div>
+          <h3>Option A: Recommended Manual Grinder Setup</h3>
+          <p class="setup-sub">Best espresso dial-in precision under $350</p>
+        </div>
+        <div class="setup-total-pill">
+          <span class="badge rec">Top Manual Pick</span>
+          <div class="total-num">$346.69</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="setup-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Recommended Item</th>
+              <th>Seller</th>
+              <th class="num">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="cat-cell">Grinder</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.amazon.com/1Zpresso-J-Ultra-Iron-Gray-Adjustable/dp/B0CKYDV932" target="_blank" rel="noopener noreferrer">1Zpresso J-Ultra ↗</a>
+            <div class="why-text">8-micron steps — best espresso dial-in under $200</div>
+          </td>
+          <td class="seller-cell">Amazon</td>
+          <td class="price-cell">$199.00</td>
+        </tr>
+        <tr>
+          <td class="cat-cell">Pour-Over Set</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.hario-usa.com/products/v60-coffee-pour-over-02-ceramic-kit" target="_blank" rel="noopener noreferrer">Hario V60 Ceramic Pour Over Set 02 ↗</a>
+            <div class="why-text">Complete V60 ceramic dripper + 600ml server + 100 filters</div>
+          </td>
+          <td class="seller-cell">Hario USA</td>
+          <td class="price-cell">$44.50</td>
+        </tr>
+        <tr>
+          <td class="cat-cell">Scale</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.timemore.com/products/timemore-coffee-scale-with-timer-basic-mini-black" target="_blank" rel="noopener noreferrer">Timemore Black Mirror Mini ↗</a>
+            <div class="why-text">0.1g precision, auto-timer, fits espresso tray &amp; V60</div>
+          </td>
+          <td class="seller-cell">Timemore</td>
+          <td class="price-cell">$55.20</td>
+        </tr>
+        <tr>
+          <td class="cat-cell">Kettle</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Behome Electric Gooseneck Kettle (1.0L) ↗</a>
+            <div class="why-text">1.0L gooseneck with ±1°F dial control under $50</div>
+          </td>
+          <td class="seller-cell">Walmart</td>
+          <td class="price-cell">$47.99</td>
+        </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" class="total-label">Estimated Setup Total <span class="muted">(excl. tax, shipping &amp; optional refills)</span></td>
+              <td class="price-cell total-val">$346.69</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+    <section class="setup-card">
+      <div class="setup-head">
+        <div>
+          <h3>Option B: Recommended Electric Grinder Setup</h3>
+          <p class="setup-sub">Daily push-button convenience for espresso &amp; filter</p>
+        </div>
+        <div class="setup-total-pill">
+          <span class="badge rec">Top Electric Pick</span>
+          <div class="total-num">$347.64</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="setup-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Recommended Item</th>
+              <th>Seller</th>
+              <th class="num">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="cat-cell">Grinder</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://fellowproducts.com/products/opus-2-conical-burr-grinder" target="_blank" rel="noopener noreferrer">Fellow Opus 2 ↗</a>
+            <div class="why-text">Stepless 48mm conical burrs, anti-static, espresso to pour-over</div>
+          </td>
+          <td class="seller-cell">Fellow</td>
+          <td class="price-cell">$199.95</td>
+        </tr>
+        <tr>
+          <td class="cat-cell">Pour-Over Set</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.hario-usa.com/products/v60-coffee-pour-over-02-ceramic-kit" target="_blank" rel="noopener noreferrer">Hario V60 Ceramic Pour Over Set 02 ↗</a>
+            <div class="why-text">Complete V60 ceramic dripper + 600ml server + 100 filters</div>
+          </td>
+          <td class="seller-cell">Hario USA</td>
+          <td class="price-cell">$44.50</td>
+        </tr>
+        <tr>
+          <td class="cat-cell">Scale</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.timemore.com/products/timemore-coffee-scale-with-timer-basic-mini-black" target="_blank" rel="noopener noreferrer">Timemore Black Mirror Mini ↗</a>
+            <div class="why-text">0.1g precision, auto-timer, fits espresso tray &amp; V60</div>
+          </td>
+          <td class="seller-cell">Timemore</td>
+          <td class="price-cell">$55.20</td>
+        </tr>
+        <tr>
+          <td class="cat-cell">Kettle</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Behome Electric Gooseneck Kettle (1.0L) ↗</a>
+            <div class="why-text">1.0L gooseneck with ±1°F dial control under $50</div>
+          </td>
+          <td class="seller-cell">Walmart</td>
+          <td class="price-cell">$47.99</td>
+        </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" class="total-label">Estimated Setup Total <span class="muted">(excl. tax, shipping &amp; optional refills)</span></td>
+              <td class="price-cell total-val">$347.64</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+    <section class="setup-card">
+      <div class="setup-head">
+        <div>
+          <h3>Option C: Budget Manual Setup</h3>
+          <p class="setup-sub">Save ~$90 with a solid Amazon mainstream grinder</p>
+        </div>
+        <div class="setup-total-pill">
+          <span class="badge rec">Budget Value</span>
+          <div class="total-num">$256.69</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="setup-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Recommended Item</th>
+              <th>Seller</th>
+              <th class="num">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="cat-cell">Grinder</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.amazon.com/%E3%80%90Sliver%E3%80%91KINGrinder-Straight-Handle-Consistency-Stainless/dp/B0GKFDZ725" target="_blank" rel="noopener noreferrer">KINGrinder K6 ↗</a>
+            <div class="why-text">16-micron steps at $109 on Amazon — strong budget value</div>
+          </td>
+          <td class="seller-cell">Amazon</td>
+          <td class="price-cell">$109.00</td>
+        </tr>
+        <tr>
+          <td class="cat-cell">Pour-Over Set</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.hario-usa.com/products/v60-coffee-pour-over-02-ceramic-kit" target="_blank" rel="noopener noreferrer">Hario V60 Ceramic Pour Over Set 02 ↗</a>
+            <div class="why-text">Complete V60 ceramic dripper + 600ml server + 100 filters</div>
+          </td>
+          <td class="seller-cell">Hario USA</td>
+          <td class="price-cell">$44.50</td>
+        </tr>
+        <tr>
+          <td class="cat-cell">Scale</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.timemore.com/products/timemore-coffee-scale-with-timer-basic-mini-black" target="_blank" rel="noopener noreferrer">Timemore Black Mirror Mini ↗</a>
+            <div class="why-text">0.1g precision, auto-timer, fits espresso tray &amp; V60</div>
+          </td>
+          <td class="seller-cell">Timemore</td>
+          <td class="price-cell">$55.20</td>
+        </tr>
+        <tr>
+          <td class="cat-cell">Kettle</td>
+          <td class="prod-cell">
+            <a class="inline-link" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Behome Electric Gooseneck Kettle (1.0L) ↗</a>
+            <div class="why-text">1.0L gooseneck with ±1°F dial control under $50</div>
+          </td>
+          <td class="seller-cell">Walmart</td>
+          <td class="price-cell">$47.99</td>
+        </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" class="total-label">Estimated Setup Total <span class="muted">(excl. tax, shipping &amp; optional refills)</span></td>
+              <td class="price-cell total-val">$256.69</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+      </div>
+      <div class="notes-box">
+        <h3>Key Buying Notes</h3>
+        <ul>
+          <li>Combo machines: Grinder + espresso combo machines exist, but built-in grinders are hard to dial in and limit upgrades — a dedicated grinder is strongly recommended.</li>
+<li>KINGrinder K6: Found on Amazon for $109.00 (mainstream listing), much cheaper than ~$171 seen at small sellers.</li>
+<li>Hario V60 Ceramic 02 Set: Listed at $44.50 on Hario USA (currently Sold Out there); available on Amazon for $54.50, or pair a standalone dripper with the $15.45 glass server.</li>
+<li>Timemore Black Mirror Mini: $55.20 via Timemore Google Shopping promo (Timemore&#x27;s direct page also lists $69.00 sale / $79.00 regular).</li>
+<li>Vevok Chef portable electric grinder: Current Amazon page lists $39.99 (vs ~$24.99 seen earlier); still a Skip for espresso.</li>
+<li>Optional add-ons: Hario V60 02 White Paper Filters (100ct, $5.00 Amazon) for cleaner taste when restocking; Hario 600ml Glass Range Server ($15.45 Amazon) if buying separately.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel-shortlist">
+      <h2 class="section-heading">📋 Full Shortlist (17 Items)</h2>
+      <div class="table-wrap">
+        <table class="shortlist-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Product</th>
+              <th class="num">Price (USD)</th>
+              <th>Seller / Link</th>
+              <th>Type / Key Specs</th>
+              <th>Pros</th>
+              <th>Cons</th>
+              <th>Pick?</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+      <tr class="row-rec">
+        <td class="cat-cell">Grinder</td>
+        <td class="prod-cell"><strong>1Zpresso J-Ultra</strong></td>
+        <td class="price-cell">$199.00</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/1Zpresso-J-Ultra-Iron-Gray-Adjustable/dp/B0CKYDV932" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+        <td class="specs-cell">Manual conical burr (coated), 8-micron clicks, external dial, 35–40g magnetic catch cup, foldable handle; 4.6★ (444)</td>
+        <td class="pros-cell">Best-in-class espresso dial-in (8 μm/click), rock-solid build, fast magnetic catch cup, includes travel case, silent</td>
+        <td class="cons-cell">Manual hand-cranking required (tiring for back-to-back light-roast espresso shots)</td>
+        <td class="pick-cell"><span class="badge rec">Recommended (Manual)</span></td>
+      </tr>
+      <tr class="">
+        <td class="cat-cell">Grinder</td>
+        <td class="prod-cell"><strong>KINGrinder K6</strong></td>
+        <td class="price-cell">$109.00</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/%E3%80%90Sliver%E3%80%91KINGrinder-Straight-Handle-Consistency-Stainless/dp/B0GKFDZ725" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+        <td class="specs-cell">Manual 48mm stainless conical burr, 16-micron clicks (60/turn), external dial, 30–35g capacity; 4.6★ (1.1K)</td>
+        <td class="pros-cell">Great value at $109 on Amazon (found much lower than ~$171 at small sellers); handles espresso, AeroPress &amp; pour-over</td>
+        <td class="cons-cell">Step below 1Zpresso J-Ultra (16 μm vs 8 μm steps); dial can be bumped; harder to reset zero</td>
+        <td class="pick-cell"><span class="badge alt">Runner-up (Budget Manual)</span></td>
+      </tr>
+      <tr class="row-rec">
+        <td class="cat-cell">Grinder</td>
+        <td class="prod-cell"><strong>Fellow Opus 2</strong></td>
+        <td class="price-cell">$199.95</td>
+        <td class="link-cell"><a class="open-btn" href="https://fellowproducts.com/products/opus-2-conical-burr-grinder" target="_blank" rel="noopener noreferrer">Fellow ↗</a></td>
+        <td class="specs-cell">Electric 48mm stainless conical burr, stepless dial, anti-static ionizer, auto-stop, 54/58mm espresso dosing cup; 4.5★ (297)</td>
+        <td class="pros-cell">True stepless adjustment for espresso + AeroPress + pour-over, near-zero retention, anti-static, 2-yr warranty; also at Best Buy &amp; Seattle Coffee Gear</td>
+        <td class="cons-cell">Plastic body (ABS/POM), louder than hand grinders, uses counter space</td>
+        <td class="pick-cell"><span class="badge rec">Recommended (Electric)</span></td>
+      </tr>
+      <tr class="">
+        <td class="cat-cell">Grinder</td>
+        <td class="prod-cell"><strong>Baratza Encore ESP</strong></td>
+        <td class="price-cell">$199.95</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.baratza.com/en-us/product/encoretm-esp-zcg495" target="_blank" rel="noopener noreferrer">Baratza ↗</a></td>
+        <td class="specs-cell">Electric 40mm steel conical burr, 40 stepped settings (1–20 espresso resolution, 21–40 filter), 54/58mm dosing cup</td>
+        <td class="pros-cell">Proven workhorse, very repairable with cheap parts; available direct at $199.95 (also Amazon/Seattle Coffee Gear)</td>
+        <td class="cons-cell">Stepped dial (less granular than Opus 2 stepless), noisier; beware sketchy third-party discount sellers</td>
+        <td class="pick-cell"><span class="badge neutral">Alternative (Electric)</span></td>
+      </tr>
+      <tr class="row-skip">
+        <td class="cat-cell">Grinder</td>
+        <td class="prod-cell"><strong>Kiramikan Portable Electric Grinder</strong></td>
+        <td class="price-cell">$49.99</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/Electric-Portable-Rechargeable-Adjustable-Coarseness/dp/B0GYZPLTZ2" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+        <td class="specs-cell">Capsule/portable electric, ceramic conical burr, USB-C rechargeable, auto shut-off; 4.1★ (13)</td>
+        <td class="pros-cell">Compact, cordless USB-C, budget price</td>
+        <td class="cons-cell">Very few reviews; ceramic burr &amp; loose tolerances make it poor for dialing in espresso</td>
+        <td class="pick-cell"><span class="badge skip">Skip</span></td>
+      </tr>
+      <tr class="row-skip">
+        <td class="cat-cell">Grinder</td>
+        <td class="prod-cell"><strong>Miranox Portable Electric Grinder</strong></td>
+        <td class="price-cell">$38.39</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.walmart.com/ip/21734016360" target="_blank" rel="noopener noreferrer">Walmart (ToollynVault) ↗</a></td>
+        <td class="specs-cell">Capsule/portable electric, conical burr, USB-C rechargeable, adjustable grind</td>
+        <td class="pros-cell">Low price, cordless travel size</td>
+        <td class="cons-cell">No reviews, third-party marketplace seller, cannot reliably dial in espresso</td>
+        <td class="pick-cell"><span class="badge skip">Skip</span></td>
+      </tr>
+      <tr class="row-skip">
+        <td class="cat-cell">Grinder</td>
+        <td class="prod-cell"><strong>Vevok Chef Portable Electric Grinder</strong></td>
+        <td class="price-cell">$24.99</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/VEVOK-CHEF-Adjustable-One-Button-Rechargeable/dp/B0FQJCQJ7B" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+        <td class="specs-cell">Capsule/portable electric, stainless burr, one-button auto-stop, USB-C; 4.3★ (15)</td>
+        <td class="pros-cell">Cheap, compact for travel</td>
+        <td class="cons-cell">Uneven grind, not for espresso; note current Amazon page shows $39.99 (vs ~$24.99 seen earlier)</td>
+        <td class="pick-cell"><span class="badge skip">Skip</span></td>
+      </tr>
+      <tr class="row-skip">
+        <td class="cat-cell">Grinder</td>
+        <td class="prod-cell"><strong>Tobefort Portable Electric Grinder</strong></td>
+        <td class="price-cell">$26.99</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0FMXZDK48" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+        <td class="specs-cell">Capsule/portable electric, ceramic conical burr, 38 external settings, USB-C rechargeable</td>
+        <td class="pros-cell">Very cheap ($26.99), external adjustment dial, compact</td>
+        <td class="cons-cell">Ceramic burr yields uneven grind, not suitable for espresso</td>
+        <td class="pick-cell"><span class="badge skip">Skip</span></td>
+      </tr>
+      <tr class="row-rec">
+        <td class="cat-cell">Pour-Over Set</td>
+        <td class="prod-cell"><strong>Hario V60 Ceramic Pour Over Set 02</strong></td>
+        <td class="price-cell">$44.50</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.hario-usa.com/products/v60-coffee-pour-over-02-ceramic-kit" target="_blank" rel="noopener noreferrer">Hario USA ↗</a></td>
+        <td class="specs-cell">Size 02 porcelain dripper (1–4 cups), 600ml borosilicate glass server, 100 natural brown paper filters; Made in Japan</td>
+        <td class="pros-cell">All-in-one pour-over starter kit, ceramic holds heat well, classic V60 cone</td>
+        <td class="cons-cell">Currently listed Sold Out on Hario USA (also on Amazon for $54.50: amazon.com/dp/B011VZ8V8A)</td>
+        <td class="pick-cell"><span class="badge rec">Recommended</span></td>
+      </tr>
+      <tr class="row-rec">
+        <td class="cat-cell">Scale</td>
+        <td class="prod-cell"><strong>Timemore Black Mirror Mini</strong></td>
+        <td class="price-cell">$55.20</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.timemore.com/products/timemore-coffee-scale-with-timer-basic-mini-black" target="_blank" rel="noopener noreferrer">Timemore ↗</a></td>
+        <td class="specs-cell">0.1g precision (up to 2kg), auto-timer (regular/espresso/pour-over modes), flow rate, IPX3, USB-C 760mAh; 4.8★ (372)</td>
+        <td class="pros-cell">Compact enough for espresso drip trays &amp; V60 servers, fast response, rechargeable; $55.20 promo (direct page also shows $69 sale / $79 list)</td>
+        <td class="cons-cell">Smaller platform for very wide carafes</td>
+        <td class="pick-cell"><span class="badge rec">Recommended</span></td>
+      </tr>
+      <tr class="row-rec">
+        <td class="cat-cell">Kettle</td>
+        <td class="prod-cell"><strong>Behome Electric Gooseneck Kettle (1.0L)</strong></td>
+        <td class="price-cell">$47.99</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Walmart ↗</a></td>
+        <td class="specs-cell">1.0L electric gooseneck, ±1°F precision dial temperature control</td>
+        <td class="pros-cell">True ±1°F dial control under $50, generous 1.0L capacity, best budget value</td>
+        <td class="cons-cell">Off-brand with shorter long-term track record than Fellow/Cosori</td>
+        <td class="pick-cell"><span class="badge rec">Recommended (Budget)</span></td>
+      </tr>
+      <tr class="">
+        <td class="cat-cell">Kettle</td>
+        <td class="prod-cell"><strong>Mecity Electric Gooseneck Kettle (0.8L)</strong></td>
+        <td class="price-cell">$59.99</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.walmart.com/ip/20486464214" target="_blank" rel="noopener noreferrer">Walmart ↗</a></td>
+        <td class="specs-cell">0.8L electric gooseneck, 6 temp presets (incl. 200°F), 2-hr keep warm</td>
+        <td class="pros-cell">Handy presets including 200°F for pour-over, 2-hour keep warm</td>
+        <td class="cons-cell">Presets only (no ±1°F dial), smaller 0.8L capacity</td>
+        <td class="pick-cell"><span class="badge alt">Runner-up (Budget)</span></td>
+      </tr>
+      <tr class="">
+        <td class="cat-cell">Kettle</td>
+        <td class="prod-cell"><strong>Cosori Electric Gooseneck Kettle (CO108-NK)</strong></td>
+        <td class="price-cell">$69.99</td>
+        <td class="link-cell"><a class="open-btn" href="https://cosori.com/products/electric-gooseneck-kettle-co108-nk" target="_blank" rel="noopener noreferrer">Cosori ↗</a></td>
+        <td class="specs-cell">0.8L stainless gooseneck, 5 temp presets, 60-min hold; 4.6★ (58)</td>
+        <td class="pros-cell">Well-known budget brand, sturdy stainless build, reliable pour</td>
+        <td class="cons-cell">5 fixed presets only (no 1-degree control), $22 more than Behome</td>
+        <td class="pick-cell"><span class="badge neutral">Alternative (Mid-Budget)</span></td>
+      </tr>
+      <tr class="">
+        <td class="cat-cell">Kettle</td>
+        <td class="prod-cell"><strong>Fellow Stagg EKG (Refurbished / Rebrew)</strong></td>
+        <td class="price-cell">$132.00</td>
+        <td class="link-cell"><a class="open-btn" href="https://fellowproducts.com/collections/refurbished-gear" target="_blank" rel="noopener noreferrer">Fellow (Rebrew) ↗</a></td>
+        <td class="specs-cell">0.9L electric gooseneck, to-the-degree PID temp control, 60-min hold, 1-yr functional warranty</td>
+        <td class="pros-cell">Premium pour ergonomics &amp; PID control for $68 less than Stagg EKG Pro</td>
+        <td class="cons-cell">Final sale; minor cosmetic flaws not covered; inventory fluctuates</td>
+        <td class="pick-cell"><span class="badge alt">Upgrade Option</span></td>
+      </tr>
+      <tr class="">
+        <td class="cat-cell">Kettle</td>
+        <td class="prod-cell"><strong>Fellow Stagg EKG Pro</strong></td>
+        <td class="price-cell">$199.95</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/Fellow-Stagg-Electric-Gooseneck-Kettle/dp/B0BF7DXLBF" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+        <td class="specs-cell">0.9L electric gooseneck, ±1°F control (135–212°F), color LCD, brew timer, scheduling, WiFi, 1200W; 4.4★ (601)</td>
+        <td class="pros-cell">Gold-standard pour control &amp; counter aesthetic, scheduling &amp; built-in brew timer</td>
+        <td class="cons-cell">Pricey ($152 more than Behome for similar brew temp accuracy)</td>
+        <td class="pick-cell"><span class="badge neutral">Splurge Option</span></td>
+      </tr>
+      <tr class="">
+        <td class="cat-cell">Accessory</td>
+        <td class="prod-cell"><strong>Hario V60 Paper Filters, Size 02 White (100ct)</strong></td>
+        <td class="price-cell">$5.00</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B001U7EOYA" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+        <td class="specs-cell">Size 02 cone paper filters, 100-pack, white (oxygen-bleached), Made in Japan; 4.7★ (68K+)</td>
+        <td class="pros-cell">Very inexpensive ($5 vs $6.99 list); white filters impart less paper taste than natural brown</td>
+        <td class="cons-cell">Optional initially since V60 Ceramic Set already includes 100 natural brown filters</td>
+        <td class="pick-cell"><span class="badge neutral">Optional Add-on</span></td>
+      </tr>
+      <tr class="">
+        <td class="cat-cell">Accessory</td>
+        <td class="prod-cell"><strong>Hario V60 Glass Range Server 02 (600ml)</strong></td>
+        <td class="price-cell">$15.45</td>
+        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B001O0LCPW" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+        <td class="specs-cell">600ml heatproof borosilicate glass server, measurement markings, lid; 4.6★ (5.1K)</td>
+        <td class="pros-cell">Great standalone carafe if buying dripper separately or if Hario Ceramic Set is out of stock</td>
+        <td class="cons-cell">Redundant if buying the full Hario V60 Ceramic 02 Set (already includes a 600ml server)</td>
+        <td class="pick-cell"><span class="badge neutral">Optional Add-on</span></td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
