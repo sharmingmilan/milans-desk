@@ -13,9 +13,9 @@
 // The page draws whatever is in here; nothing on screen exists that is not in this file.
 window.DESK_DATA = {
   me: "P. Ass",
-  updated: "2026-12-28T08:05", // add a time when known: "2026-12-26T08:02"
-  today: { label: "Today", text: "Ship 5 boxes" },
-  next: { label: "Next", when: "Mon 12:00 PM", what: "Ship 5 boxes (Pirate Ship)" },
+  updated: "2026-12-29T08:10", // add a time when known: "2026-12-26T08:02"
+  today: { label: "Today", text: "Prep for Warsaw" },
+  next: { label: "Next", when: "Wed 5:50 PM", what: "Flight to Warsaw (LO 72)" },
   // status: "stuck" | "due" | "talking" | undefined (fine)
   areas: [
     { name: "Jobs", items: [
@@ -32,7 +32,7 @@ window.DESK_DATA = {
     { name: "Home", items: [
       { name: "Ship boxes", tags: ["Focus", "Budget"], status: "talking", tag: "Talking about" },
       { name: "Rent", tags: ["Budget"], status: "due", tag: "Due Jan 1", by: "2027-01-01" },
-      { name: "Vacuum claim", status: "due", tag: "Ecovacs waiting on reply" },
+      { name: "Vacuum claim", status: "due", tag: "Ecovacs needs your reply" },
       { name: "Listings", tags: ["Sites", "Budget"] },
       { name: "Budget", tags: ["Budget"] } ] },
     { name: "Health", items: [
@@ -40,7 +40,8 @@ window.DESK_DATA = {
       { name: "Eye exam", tags: ["Health"] } ] },
     { name: "Travel", items: [
       { name: "Hotel", tags: ["Budget"] },
-      { name: "Rental car", tags: ["Budget"] } ] }
+      { name: "Rental car", tags: ["Budget"] },
+      { name: "Warsaw", status: "due", tag: "Wed Dec 30", by: "2026-12-30" } ] }
   ],
   // Items that share a tag are joined in the web. Tags are the ones on the current page (Focus Today, Budget, Infra & Sites);
   // Health joins insurance and appointments, which that page lists as one entry.
@@ -48,7 +49,7 @@ window.DESK_DATA = {
   links: [],
   // bottom section: what is stuck, in words. `node` is the map item it belongs to.
   stuck: [
-    { title: "Job scan", detail: "Failed again Dec 28 (Mac scan)", node: "Job scan" },
+    { title: "Job scan", detail: "Both scans failed Dec 28", node: "Job scan" },
     { title: "Mom's site", detail: "Netlify credits out, CI failing", node: "Billing" }
   ]
 };
@@ -81,7 +82,7 @@ function opened(){if(O){O.remove();O=Obox=null}if(!sel)return;
  rest.forEach((i,n)=>{var y=top+n*48;T(O,20,y+11,25,i.status?'b':'q',i.name);if(i.status)T(O,20,y+14,20,i.status==='stuck'?'b a':'q',i.status==='stuck'?'Stuck':i.status==='due'?dueText(i):'Talking',1);var b=document.createElement('button');b.className='row';b.setAttribute('aria-label','Open '+i.name);b.style.cssText='left:4px;top:'+y+'px;width:'+(w-8)+'px;height:48px';b.onclick=()=>pick(a.name,i.name);O.appendChild(b)});
  var x=document.createElement('button');x.setAttribute('aria-label','Close '+a.name);x.style.cssText='right:6px;top:6px;width:52px;height:52px;color:#c6ccd4;font:500 30px/52px "Desk Sans",sans-serif';x.textContent='\u00d7';x.onclick=()=>pick(null);O.appendChild(x)}
 // map
-var P={Jobs:[806,319],'Job scan':[879,266],LinkedIn:[894,346],'Phone screen':[818,236],'Resume drafts':[745,253],"Mom's site":[847,574],Billing:[934,652],Admin:[558,592],Timesheet:[486,647],'DMV ID':[461,570],Insurance:[569,680],Home:[562,328],'Ship boxes':[496,266],'Vacuum claim':[602,244],Listings:[457,350],Budget:[483,412],Health:[703,654],Physical:[655,736],'Eye exam':[754,736],Travel:[866,456],Hotel:[926,420],'Rental car':[919,513]};
+var P={Jobs:[806,319],'Job scan':[879,266],LinkedIn:[894,346],'Phone screen':[818,236],'Resume drafts':[745,253],"Mom's site":[847,574],Billing:[934,652],Admin:[558,592],Timesheet:[486,647],'DMV ID':[461,570],Insurance:[569,680],Home:[562,328],'Ship boxes':[496,266],'Vacuum claim':[602,244],Listings:[457,350],Budget:[483,412],Health:[703,654],Physical:[655,736],'Eye exam':[754,736],Travel:[866,456],Hotel:[926,420],'Rental car':[919,513],'Warsaw':[962,472]};
 var N=[],L=[],by={},labs=[],pins=[],me={x:690,y:460,r:56,hole:1};N.push(me);T(S,690,445,26,'b a lab',D.me);
 function at(n,g,r,o,c){var q=P[n]||[690,240],z={x:q[0],y:q[1],r:r,o:o,c:c,g:g};N.push(z);return by[n]=z}
 D.areas.forEach(a=>{var z=at(a.name,a.name,27,.85);L.push([z,me,.42,0,a.name]);labs.push([a.name,T(S,z.x,z.y+31,23,'b lab',a.name)]);
