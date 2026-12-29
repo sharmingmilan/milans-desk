@@ -9,22 +9,26 @@
   :root {
     --bg: #050608;
     --surface: #101215;
-    --surface-2: #161a1f;
+    --surface-2: #171b21;
     --border: #2c323b;
     --border-strong: #59616b;
     --text: #f4f6f8;
     --muted: #b7c0ca;
     --dim: #8a94a0;
     --accent: #ff5a36;
-    --rec-bg: rgba(46, 160, 67, 0.14);
-    --rec-border: rgba(63, 185, 80, 0.55);
-    --rec-text: #7ee787;
-    --alt-bg: rgba(210, 153, 34, 0.14);
-    --alt-border: rgba(210, 153, 34, 0.55);
-    --alt-text: #e3b341;
-    --skip-bg: rgba(139, 148, 158, 0.08);
-    --skip-text: #8b949e;
     --link: #79c0ff;
+    --green-bg: rgba(46, 160, 67, 0.16);
+    --green-bd: rgba(63, 185, 80, 0.6);
+    --green-tx: #7ee787;
+    --amber-bg: rgba(210, 153, 34, 0.16);
+    --amber-bd: rgba(210, 153, 34, 0.6);
+    --amber-tx: #e3b341;
+    --blue-bg: rgba(56, 139, 253, 0.16);
+    --blue-bd: rgba(88, 166, 255, 0.55);
+    --blue-tx: #79c0ff;
+    --purp-bg: rgba(163, 113, 247, 0.18);
+    --purp-bd: rgba(188, 140, 255, 0.55);
+    --purp-tx: #d2a8ff;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -33,14 +37,14 @@
     background: var(--bg);
     color: var(--text);
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 17px;
+    font-size: 16.5px;
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
   .wrap {
-    max-width: 1480px;
+    max-width: 1560px;
     margin: 0 auto;
-    padding: 20px 20px 64px;
+    padding: 20px 18px 72px;
   }
   header.topbar {
     display: flex;
@@ -48,20 +52,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    padding-bottom: 18px;
+    padding-bottom: 16px;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
-  .title-block h1 {
-    margin: 0 0 4px;
-    font-size: 28px;
-    letter-spacing: -0.02em;
-  }
-  .title-block p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 16px;
-  }
+  .title-block h1 { margin: 0 0 4px; font-size: 27px; letter-spacing: -0.02em; }
+  .title-block p { margin: 0; color: var(--muted); font-size: 15.5px; }
   .back-btn {
     display: inline-flex;
     align-items: center;
@@ -74,7 +70,7 @@
     border-radius: 10px;
     text-decoration: none;
     font-weight: 600;
-    font-size: 17px;
+    font-size: 16.5px;
   }
   .back-btn:hover, .back-btn:focus-visible {
     background: var(--text);
@@ -82,98 +78,125 @@
     outline: none;
   }
 
-  /* Pure CSS Tabs (no external or inline JS needed) */
-  .tab-radio {
+  /* Pure-CSS Radios (zero JS) */
+  .ctrl-radio {
     position: absolute;
     opacity: 0;
     pointer-events: none;
   }
-  .tab-nav {
+  .nav-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 24px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
-  .tab-label {
+  .tier-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-label {
+    color: var(--muted);
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .tab-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 52px;
-    padding: 0 22px;
+    min-height: 50px;
+    padding: 0 18px;
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border-strong);
     border-radius: 10px;
     font-weight: 600;
-    font-size: 17px;
+    font-size: 16px;
     cursor: pointer;
     user-select: none;
   }
-  #tab-all:checked ~ .tab-nav label[for="tab-all"],
-  #tab-picks:checked ~ .tab-nav label[for="tab-picks"],
-  #tab-shortlist:checked ~ .tab-nav label[for="tab-shortlist"] {
+  .tier-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Active setup tab */
+  #v-picks:checked ~ .nav-group label[for="v-picks"],
+  #v-manual:checked ~ .nav-group label[for="v-manual"],
+  #v-electric:checked ~ .nav-group label[for="v-electric"],
+  #v-portable:checked ~ .nav-group label[for="v-portable"],
+  #v-kettles:checked ~ .nav-group label[for="v-kettles"],
+  #v-pourover:checked ~ .nav-group label[for="v-pourover"] {
     background: var(--text);
     color: #090a0c;
     border-color: var(--text);
   }
-  #tab-picks:checked ~ .panel-shortlist { display: none; }
-  #tab-shortlist:checked ~ .panel-picks { display: none; }
 
-  .section-heading {
-    font-size: 22px;
-    margin: 0 0 14px;
-    letter-spacing: -0.01em;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  /* Active tier filter */
+  #t-all:checked ~ .tier-group label[for="t-all"],
+  #t-budget:checked ~ .tier-group label[for="t-budget"],
+  #t-mid:checked ~ .tier-group label[for="t-mid"],
+  #t-premium:checked ~ .tier-group label[for="t-premium"] {
+    background: var(--text);
+    color: #090a0c;
+    border-color: var(--text);
   }
-  .panel-picks { margin-bottom: 34px; }
-  .setups-grid {
+
+  /* Panel visibility */
+  .view-panel { display: none; }
+  #v-picks:checked ~ .panel-picks,
+  #v-manual:checked ~ .panel-manual,
+  #v-electric:checked ~ .panel-electric,
+  #v-portable:checked ~ .panel-portable,
+  #v-kettles:checked ~ .panel-kettles,
+  #v-pourover:checked ~ .panel-pourover {
+    display: block;
+  }
+
+  /* Tier row filtering across all tables */
+  #t-budget:checked ~ .view-panel tr.tier-mid,
+  #t-budget:checked ~ .view-panel tr.tier-premium { display: none; }
+  #t-mid:checked ~ .view-panel tr.tier-budget,
+  #t-mid:checked ~ .view-panel tr.tier-premium { display: none; }
+  #t-premium:checked ~ .view-panel tr.tier-budget,
+  #t-premium:checked ~ .view-panel tr.tier-mid { display: none; }
+
+  .sec-title { margin: 0 0 6px; font-size: 22px; }
+  .sec-sub { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+
+  .cards-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 18px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
   }
-  @media (min-width: 1180px) {
-    .setups-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
+  @media (min-width: 1200px) {
+    .cards-grid { grid-template-columns: repeat(3, 1fr); }
   }
   .setup-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 18px;
-    display: flex;
-    flex-direction: column;
   }
-  .setup-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .setup-head h3 {
-    margin: 0 0 4px;
-    font-size: 19px;
-  }
-  .setup-sub {
-    margin: 0;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .setup-total-pill {
-    text-align: right;
-    flex-shrink: 0;
-  }
-  .total-num {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--rec-text);
-    margin-top: 4px;
-    font-variant-numeric: tabular-nums;
-  }
+  .setup-card h3 { margin: 0 0 4px; font-size: 20px; }
+  .card-sub { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
 
   .table-wrap {
     width: 100%;
@@ -183,74 +206,46 @@
     border: 1px solid var(--border);
     background: var(--surface);
   }
-  .setup-card .table-wrap {
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-  }
+  .inner-wrap { border: 0; border-radius: 0; background: transparent; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
   th, td {
-    padding: 12px 14px;
+    padding: 12px 12px;
     border-bottom: 1px solid var(--border);
     vertical-align: top;
   }
   thead th {
     background: var(--surface-2);
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
   }
-  .shortlist-table thead th {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-  }
-  .setup-table th, .setup-table td {
-    padding: 10px 8px;
-    font-size: 15px;
-  }
-  .setup-table tfoot td {
-    border-bottom: 0;
-    border-top: 2px solid var(--border-strong);
-    padding-top: 12px;
-    font-weight: 700;
-  }
+  .data-table thead th { position: sticky; top: 0; z-index: 2; }
+  .mini-table th, .mini-table td { padding: 10px 8px; font-size: 14.5px; }
+  .row-pick { background: rgba(46, 160, 67, 0.09); }
   .num, .price-cell {
     text-align: right;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    font-weight: 600;
+    font-weight: 700;
   }
-  .total-val {
-    color: var(--rec-text);
-    font-size: 17px;
-  }
-  .muted { color: var(--dim); font-weight: 400; font-size: 13px; }
-  .cat-cell { white-space: nowrap; color: var(--muted); font-weight: 600; font-size: 15px; }
-  .why-text { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-  .specs-cell, .pros-cell, .cons-cell { min-width: 210px; font-size: 15px; color: #dde3ea; }
-
-  .row-rec { background: rgba(46, 160, 67, 0.08); }
-  .row-skip td { color: var(--skip-text); }
-  .row-skip .prod-cell strong { color: #9ea7b3; }
+  .total-col { color: var(--green-tx); font-size: 17px; }
+  .center { text-align: center; }
+  .muted { color: var(--dim); }
+  .sub-meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .specs-cell, .pro-cell, .con-cell { min-width: 195px; font-size: 14.5px; color: #dde3ea; }
 
   .inline-link {
     color: var(--link);
     text-decoration: none;
     font-weight: 600;
     display: inline-block;
-    padding: 4px 0;
+    padding: 2px 0;
   }
-  .inline-link:hover, .inline-link:focus-visible {
-    text-decoration: underline;
-  }
+  .inline-link:hover { text-decoration: underline; }
+
   .open-btn {
     display: inline-flex;
     align-items: center;
@@ -263,43 +258,40 @@
     border-radius: 8px;
     text-decoration: none;
     font-weight: 600;
-    font-size: 15px;
+    font-size: 14.5px;
     white-space: nowrap;
   }
-  .open-btn:hover, .open-btn:focus-visible {
+  .open-btn:hover {
     background: var(--link);
     color: #050608;
     border-color: var(--link);
   }
 
-  .badge {
+  .tier-tag {
     display: inline-block;
-    padding: 5px 10px;
+    padding: 4px 10px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     white-space: nowrap;
     border: 1px solid var(--border-strong);
   }
-  .badge.rec {
-    background: var(--rec-bg);
-    border-color: var(--rec-border);
-    color: var(--rec-text);
+  .tag-budget { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-tx); }
+  .tag-mid { background: var(--blue-bg); border-color: var(--blue-bd); color: var(--blue-tx); }
+  .tag-premium { background: var(--purp-bg); border-color: var(--purp-bd); color: var(--purp-tx); }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid var(--border);
   }
-  .badge.alt {
-    background: var(--alt-bg);
-    border-color: var(--alt-border);
-    color: var(--alt-text);
-  }
-  .badge.skip {
-    background: var(--skip-bg);
-    border-color: var(--border);
-    color: var(--skip-text);
-  }
-  .badge.neutral {
-    background: var(--surface-2);
-    color: var(--muted);
-  }
+  .pick-pill, .esp-yes { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+  .esp-lim { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-tx); }
+  .esp-no { background: rgba(139,148,158,0.12); color: var(--muted); }
 
   .notes-box {
     background: var(--surface);
@@ -308,16 +300,8 @@
     border-radius: 12px;
     padding: 16px 20px;
   }
-  .notes-box h3 {
-    margin: 0 0 10px;
-    font-size: 18px;
-  }
-  .notes-box ul {
-    margin: 0;
-    padding-left: 20px;
-    color: var(--muted);
-    font-size: 15.5px;
-  }
+  .notes-box h3 { margin: 0 0 8px; font-size: 18px; }
+  .notes-box ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
   .notes-box li { margin-bottom: 6px; }
 </style>
 </head>
@@ -326,434 +310,1053 @@
     <header class="topbar">
       <div class="title-block">
         <h1>☕ Coffee Gear Shortlist — Dec 2026</h1>
-        <p>Espresso, AeroPress &amp; pour-over: reliable grind dial-in, V60 set + scale, and ±1°F gooseneck kettle.</p>
+        <p>3 Setups × 3 Tiers × 5 Options (45 Grinders + 15 Temp-Control Kettles + Shared V60 Kit)</p>
       </div>
       <a class="back-btn" href="index.html">← Back to Desk</a>
     </header>
 
-    <input class="tab-radio" type="radio" name="view" id="tab-all" checked>
-    <input class="tab-radio" type="radio" name="view" id="tab-picks">
-    <input class="tab-radio" type="radio" name="view" id="tab-shortlist">
+    <!-- View Switcher Radios -->
+    <input class="ctrl-radio" type="radio" name="view" id="v-picks" checked>
+    <input class="ctrl-radio" type="radio" name="view" id="v-manual">
+    <input class="ctrl-radio" type="radio" name="view" id="v-electric">
+    <input class="ctrl-radio" type="radio" name="view" id="v-portable">
+    <input class="ctrl-radio" type="radio" name="view" id="v-kettles">
+    <input class="ctrl-radio" type="radio" name="view" id="v-pourover">
 
-    <nav class="tab-nav" aria-label="View sections">
-      <label class="tab-label" for="tab-all">All (Picks + Shortlist)</label>
-      <label class="tab-label" for="tab-picks">★ Picks &amp; Totals</label>
-      <label class="tab-label" for="tab-shortlist">📋 Full Shortlist (17)</label>
+    <!-- Tier Filter Radios -->
+    <input class="ctrl-radio" type="radio" name="tier" id="t-all" checked>
+    <input class="ctrl-radio" type="radio" name="tier" id="t-budget">
+    <input class="ctrl-radio" type="radio" name="tier" id="t-mid">
+    <input class="ctrl-radio" type="radio" name="tier" id="t-premium">
+
+    <nav class="nav-group" aria-label="Setup views">
+      <label class="tab-btn" for="v-picks">★ Picks &amp; Totals (9)</label>
+      <label class="tab-btn" for="v-manual">Manual Grinders (15)</label>
+      <label class="tab-btn" for="v-electric">Electric Grinders (15)</label>
+      <label class="tab-btn" for="v-portable">Portable Capsule (15)</label>
+      <label class="tab-btn" for="v-kettles">Kettles (15)</label>
+      <label class="tab-btn" for="v-pourover">Pour-Over Kit (4)</label>
     </nav>
 
-    <div class="panel-picks">
-      <h2 class="section-heading">★ Recommended Setups &amp; Totals</h2>
-      <div class="setups-grid">
+    <div class="tier-group" aria-label="Tier filter">
+      <span class="filter-label">Tier Filter:</span>
+      <label class="tier-btn" for="t-all">All Tiers</label>
+      <label class="tier-btn" for="t-budget">Budget</label>
+      <label class="tier-btn" for="t-mid">Mid</label>
+      <label class="tier-btn" for="t-premium">Premium</label>
+    </div>
+
+    <!-- PANEL 1: PICKS & TOTALS -->
+    <div class="view-panel panel-picks">
+      <h2 class="sec-title">★ 9 Full-Setup Totals (3 Setups × 3 Tiers)</h2>
+      <p class="sec-sub">Each total combines that tier's Grinder Pick + same-tier Gooseneck Kettle Pick + Hario V60 Ceramic 02 Set ($44.50) + Timemore Black Mirror Mini Scale ($55.20).</p>
+      <div class="cards-grid">
         
     <section class="setup-card">
-      <div class="setup-head">
-        <div>
-          <h3>Option A: Recommended Manual Grinder Setup</h3>
-          <p class="setup-sub">Best espresso dial-in precision under $350</p>
-        </div>
-        <div class="setup-total-pill">
-          <span class="badge rec">Top Manual Pick</span>
-          <div class="total-num">$346.69</div>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="setup-table">
+      <h3>Manual Grinder</h3>
+      <p class="card-sub">Full setup = Grinder Pick + Same-Tier Kettle Pick + V60 Set ($44.50) + Timemore Scale ($55.20)</p>
+      <div class="table-wrap inner-wrap">
+        <table class="mini-table">
           <thead>
             <tr>
-              <th>Category</th>
-              <th>Recommended Item</th>
-              <th>Seller</th>
-              <th class="num">Price</th>
+              <th>Tier</th>
+              <th>Grinder Pick</th>
+              <th>Kettle Pick</th>
+              <th class="num">Total</th>
             </tr>
           </thead>
           <tbody>
             
-        <tr>
-          <td class="cat-cell">Grinder</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.amazon.com/1Zpresso-J-Ultra-Iron-Gray-Adjustable/dp/B0CKYDV932" target="_blank" rel="noopener noreferrer">1Zpresso J-Ultra ↗</a>
-            <div class="why-text">8-micron steps — best espresso dial-in under $200</div>
+        <tr class="tier-budget">
+          <td><span class="tier-tag tag-budget">Budget</span></td>
+          <td>
+            <a class="inline-link" href="https://www.amazon.com/dp/B0CC528S8D" target="_blank" rel="noopener noreferrer">TIMEMORE Chestnut C3 ESP ↗</a>
+            <div class="sub-meta">$68.00 · Amazon · <span class="pill esp-yes">Espresso ✓</span></div>
           </td>
-          <td class="seller-cell">Amazon</td>
-          <td class="price-cell">$199.00</td>
+          <td>
+            <a class="inline-link" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Behome 1.0L Gooseneck ↗</a>
+            <div class="sub-meta">$47.99 · Walmart</div>
+          </td>
+          <td class="price-cell total-col">$215.69</td>
         </tr>
-        <tr>
-          <td class="cat-cell">Pour-Over Set</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.hario-usa.com/products/v60-coffee-pour-over-02-ceramic-kit" target="_blank" rel="noopener noreferrer">Hario V60 Ceramic Pour Over Set 02 ↗</a>
-            <div class="why-text">Complete V60 ceramic dripper + 600ml server + 100 filters</div>
+        <tr class="tier-mid">
+          <td><span class="tier-tag tag-mid">Mid</span></td>
+          <td>
+            <a class="inline-link" href="https://www.amazon.com/dp/B0GKFDZ725" target="_blank" rel="noopener noreferrer">KINGrinder K6 ↗</a>
+            <div class="sub-meta">$109.00 · Amazon · <span class="pill esp-yes">Espresso ✓</span></div>
           </td>
-          <td class="seller-cell">Hario USA</td>
-          <td class="price-cell">$44.50</td>
+          <td>
+            <a class="inline-link" href="https://www.oxo.com/shop/coffee-beverage/coffee-beverage/tea-kettles/adjustable-temperature-pour-over-kettle.html" target="_blank" rel="noopener noreferrer">OXO Brew Adjustable Temp Pour-Over 1.0L ↗</a>
+            <div class="sub-meta">$119.99 · OXO</div>
+          </td>
+          <td class="price-cell total-col">$328.69</td>
         </tr>
-        <tr>
-          <td class="cat-cell">Scale</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.timemore.com/products/timemore-coffee-scale-with-timer-basic-mini-black" target="_blank" rel="noopener noreferrer">Timemore Black Mirror Mini ↗</a>
-            <div class="why-text">0.1g precision, auto-timer, fits espresso tray &amp; V60</div>
+        <tr class="tier-premium">
+          <td><span class="tier-tag tag-premium">Premium</span></td>
+          <td>
+            <a class="inline-link" href="https://www.amazon.com/dp/B0CKYDV932" target="_blank" rel="noopener noreferrer">1Zpresso J-Ultra ↗</a>
+            <div class="sub-meta">$199.00 · Amazon · <span class="pill esp-yes">Espresso ✓</span></div>
           </td>
-          <td class="seller-cell">Timemore</td>
-          <td class="price-cell">$55.20</td>
-        </tr>
-        <tr>
-          <td class="cat-cell">Kettle</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Behome Electric Gooseneck Kettle (1.0L) ↗</a>
-            <div class="why-text">1.0L gooseneck with ±1°F dial control under $50</div>
+          <td>
+            <a class="inline-link" href="https://www.amazon.com/Fellow-Stagg-Electric-Gooseneck-Kettle/dp/B0BF7DXLBF" target="_blank" rel="noopener noreferrer">Fellow Stagg EKG Pro (0.9L) ↗</a>
+            <div class="sub-meta">$199.95 · Amazon</div>
           </td>
-          <td class="seller-cell">Walmart</td>
-          <td class="price-cell">$47.99</td>
+          <td class="price-cell total-col">$498.65</td>
         </tr>
           </tbody>
-          <tfoot>
-            <tr>
-              <td colspan="3" class="total-label">Estimated Setup Total <span class="muted">(excl. tax, shipping &amp; optional refills)</span></td>
-              <td class="price-cell total-val">$346.69</td>
-            </tr>
-          </tfoot>
         </table>
       </div>
     </section>
     <section class="setup-card">
-      <div class="setup-head">
-        <div>
-          <h3>Option B: Recommended Electric Grinder Setup</h3>
-          <p class="setup-sub">Daily push-button convenience for espresso &amp; filter</p>
-        </div>
-        <div class="setup-total-pill">
-          <span class="badge rec">Top Electric Pick</span>
-          <div class="total-num">$347.64</div>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="setup-table">
+      <h3>Electric Grinder (Countertop)</h3>
+      <p class="card-sub">Full setup = Grinder Pick + Same-Tier Kettle Pick + V60 Set ($44.50) + Timemore Scale ($55.20)</p>
+      <div class="table-wrap inner-wrap">
+        <table class="mini-table">
           <thead>
             <tr>
-              <th>Category</th>
-              <th>Recommended Item</th>
-              <th>Seller</th>
-              <th class="num">Price</th>
+              <th>Tier</th>
+              <th>Grinder Pick</th>
+              <th>Kettle Pick</th>
+              <th class="num">Total</th>
             </tr>
           </thead>
           <tbody>
             
-        <tr>
-          <td class="cat-cell">Grinder</td>
-          <td class="prod-cell">
+        <tr class="tier-budget">
+          <td><span class="tier-tag tag-budget">Budget</span></td>
+          <td>
+            <a class="inline-link" href="https://www.amazon.com/dp/B007F183LK" target="_blank" rel="noopener noreferrer">Baratza Encore ↗</a>
+            <div class="sub-meta">$149.95 · Amazon · <span class="pill esp-no">Filter Only</span></div>
+          </td>
+          <td>
+            <a class="inline-link" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Behome 1.0L Gooseneck ↗</a>
+            <div class="sub-meta">$47.99 · Walmart</div>
+          </td>
+          <td class="price-cell total-col">$297.64</td>
+        </tr>
+        <tr class="tier-mid">
+          <td><span class="tier-tag tag-mid">Mid</span></td>
+          <td>
             <a class="inline-link" href="https://fellowproducts.com/products/opus-2-conical-burr-grinder" target="_blank" rel="noopener noreferrer">Fellow Opus 2 ↗</a>
-            <div class="why-text">Stepless 48mm conical burrs, anti-static, espresso to pour-over</div>
+            <div class="sub-meta">$199.95 · Fellow · <span class="pill esp-yes">Espresso ✓</span></div>
           </td>
-          <td class="seller-cell">Fellow</td>
-          <td class="price-cell">$199.95</td>
+          <td>
+            <a class="inline-link" href="https://www.oxo.com/shop/coffee-beverage/coffee-beverage/tea-kettles/adjustable-temperature-pour-over-kettle.html" target="_blank" rel="noopener noreferrer">OXO Brew Adjustable Temp Pour-Over 1.0L ↗</a>
+            <div class="sub-meta">$119.99 · OXO</div>
+          </td>
+          <td class="price-cell total-col">$419.64</td>
         </tr>
-        <tr>
-          <td class="cat-cell">Pour-Over Set</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.hario-usa.com/products/v60-coffee-pour-over-02-ceramic-kit" target="_blank" rel="noopener noreferrer">Hario V60 Ceramic Pour Over Set 02 ↗</a>
-            <div class="why-text">Complete V60 ceramic dripper + 600ml server + 100 filters</div>
+        <tr class="tier-premium">
+          <td><span class="tier-tag tag-premium">Premium</span></td>
+          <td>
+            <a class="inline-link" href="https://dfgrinders.com/products/df64-coffee-grinder" target="_blank" rel="noopener noreferrer">DF64 Gen 2 (V2.7) ↗</a>
+            <div class="sub-meta">$384.00 · DF Grinders · <span class="pill esp-yes">Espresso ✓</span></div>
           </td>
-          <td class="seller-cell">Hario USA</td>
-          <td class="price-cell">$44.50</td>
-        </tr>
-        <tr>
-          <td class="cat-cell">Scale</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.timemore.com/products/timemore-coffee-scale-with-timer-basic-mini-black" target="_blank" rel="noopener noreferrer">Timemore Black Mirror Mini ↗</a>
-            <div class="why-text">0.1g precision, auto-timer, fits espresso tray &amp; V60</div>
+          <td>
+            <a class="inline-link" href="https://www.amazon.com/Fellow-Stagg-Electric-Gooseneck-Kettle/dp/B0BF7DXLBF" target="_blank" rel="noopener noreferrer">Fellow Stagg EKG Pro (0.9L) ↗</a>
+            <div class="sub-meta">$199.95 · Amazon</div>
           </td>
-          <td class="seller-cell">Timemore</td>
-          <td class="price-cell">$55.20</td>
-        </tr>
-        <tr>
-          <td class="cat-cell">Kettle</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Behome Electric Gooseneck Kettle (1.0L) ↗</a>
-            <div class="why-text">1.0L gooseneck with ±1°F dial control under $50</div>
-          </td>
-          <td class="seller-cell">Walmart</td>
-          <td class="price-cell">$47.99</td>
+          <td class="price-cell total-col">$683.65</td>
         </tr>
           </tbody>
-          <tfoot>
-            <tr>
-              <td colspan="3" class="total-label">Estimated Setup Total <span class="muted">(excl. tax, shipping &amp; optional refills)</span></td>
-              <td class="price-cell total-val">$347.64</td>
-            </tr>
-          </tfoot>
         </table>
       </div>
     </section>
     <section class="setup-card">
-      <div class="setup-head">
-        <div>
-          <h3>Option C: Budget Manual Setup</h3>
-          <p class="setup-sub">Save ~$90 with a solid Amazon mainstream grinder</p>
-        </div>
-        <div class="setup-total-pill">
-          <span class="badge rec">Budget Value</span>
-          <div class="total-num">$256.69</div>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="setup-table">
+      <h3>Portable Capsule Electric</h3>
+      <p class="card-sub">Full setup = Grinder Pick + Same-Tier Kettle Pick + V60 Set ($44.50) + Timemore Scale ($55.20)</p>
+      <div class="table-wrap inner-wrap">
+        <table class="mini-table">
           <thead>
             <tr>
-              <th>Category</th>
-              <th>Recommended Item</th>
-              <th>Seller</th>
-              <th class="num">Price</th>
+              <th>Tier</th>
+              <th>Grinder Pick</th>
+              <th>Kettle Pick</th>
+              <th class="num">Total</th>
             </tr>
           </thead>
           <tbody>
             
-        <tr>
-          <td class="cat-cell">Grinder</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.amazon.com/%E3%80%90Sliver%E3%80%91KINGrinder-Straight-Handle-Consistency-Stainless/dp/B0GKFDZ725" target="_blank" rel="noopener noreferrer">KINGrinder K6 ↗</a>
-            <div class="why-text">16-micron steps at $109 on Amazon — strong budget value</div>
+        <tr class="tier-budget">
+          <td><span class="tier-tag tag-budget">Budget</span></td>
+          <td>
+            <a class="inline-link" href="https://www.amazon.com/dp/B0H2HZRCRF" target="_blank" rel="noopener noreferrer">MERTTURM Portable Electric (90 Settings) ↗</a>
+            <div class="sub-meta">$29.99 · Amazon · <span class="pill esp-no">Filter Only</span></div>
           </td>
-          <td class="seller-cell">Amazon</td>
-          <td class="price-cell">$109.00</td>
+          <td>
+            <a class="inline-link" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Behome 1.0L Gooseneck ↗</a>
+            <div class="sub-meta">$47.99 · Walmart</div>
+          </td>
+          <td class="price-cell total-col">$177.68</td>
         </tr>
-        <tr>
-          <td class="cat-cell">Pour-Over Set</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.hario-usa.com/products/v60-coffee-pour-over-02-ceramic-kit" target="_blank" rel="noopener noreferrer">Hario V60 Ceramic Pour Over Set 02 ↗</a>
-            <div class="why-text">Complete V60 ceramic dripper + 600ml server + 100 filters</div>
+        <tr class="tier-mid">
+          <td><span class="tier-tag tag-mid">Mid</span></td>
+          <td>
+            <a class="inline-link" href="https://www.amazon.com/dp/B0H3N64MML" target="_blank" rel="noopener noreferrer">CIRCLE JOY Cordless Stainless Burr ↗</a>
+            <div class="sub-meta">$37.99 · Amazon · <span class="pill esp-lim">Limited</span></div>
           </td>
-          <td class="seller-cell">Hario USA</td>
-          <td class="price-cell">$44.50</td>
+          <td>
+            <a class="inline-link" href="https://www.oxo.com/shop/coffee-beverage/coffee-beverage/tea-kettles/adjustable-temperature-pour-over-kettle.html" target="_blank" rel="noopener noreferrer">OXO Brew Adjustable Temp Pour-Over 1.0L ↗</a>
+            <div class="sub-meta">$119.99 · OXO</div>
+          </td>
+          <td class="price-cell total-col">$257.68</td>
         </tr>
-        <tr>
-          <td class="cat-cell">Scale</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.timemore.com/products/timemore-coffee-scale-with-timer-basic-mini-black" target="_blank" rel="noopener noreferrer">Timemore Black Mirror Mini ↗</a>
-            <div class="why-text">0.1g precision, auto-timer, fits espresso tray &amp; V60</div>
+        <tr class="tier-premium">
+          <td><span class="tier-tag tag-premium">Premium</span></td>
+          <td>
+            <a class="inline-link" href="https://www.femobook.com/products/a2-electric-coffee-grinder" target="_blank" rel="noopener noreferrer">Femobook A2 Portable Electric ↗</a>
+            <div class="sub-meta">$109.00 · Femobook · <span class="pill esp-yes">Espresso ✓</span></div>
           </td>
-          <td class="seller-cell">Timemore</td>
-          <td class="price-cell">$55.20</td>
-        </tr>
-        <tr>
-          <td class="cat-cell">Kettle</td>
-          <td class="prod-cell">
-            <a class="inline-link" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Behome Electric Gooseneck Kettle (1.0L) ↗</a>
-            <div class="why-text">1.0L gooseneck with ±1°F dial control under $50</div>
+          <td>
+            <a class="inline-link" href="https://www.amazon.com/Fellow-Stagg-Electric-Gooseneck-Kettle/dp/B0BF7DXLBF" target="_blank" rel="noopener noreferrer">Fellow Stagg EKG Pro (0.9L) ↗</a>
+            <div class="sub-meta">$199.95 · Amazon</div>
           </td>
-          <td class="seller-cell">Walmart</td>
-          <td class="price-cell">$47.99</td>
+          <td class="price-cell total-col">$408.65</td>
         </tr>
           </tbody>
-          <tfoot>
-            <tr>
-              <td colspan="3" class="total-label">Estimated Setup Total <span class="muted">(excl. tax, shipping &amp; optional refills)</span></td>
-              <td class="price-cell total-val">$256.69</td>
-            </tr>
-          </tfoot>
         </table>
       </div>
     </section>
       </div>
       <div class="notes-box">
-        <h3>Key Buying Notes</h3>
-        <ul>
-          <li>Combo machines: Grinder + espresso combo machines exist, but built-in grinders are hard to dial in and limit upgrades — a dedicated grinder is strongly recommended.</li>
-<li>KINGrinder K6: Found on Amazon for $109.00 (mainstream listing), much cheaper than ~$171 seen at small sellers.</li>
-<li>Hario V60 Ceramic 02 Set: Listed at $44.50 on Hario USA (currently Sold Out there); available on Amazon for $54.50, or pair a standalone dripper with the $15.45 glass server.</li>
-<li>Timemore Black Mirror Mini: $55.20 via Timemore Google Shopping promo (Timemore&#x27;s direct page also lists $69.00 sale / $79.00 regular).</li>
-<li>Vevok Chef portable electric grinder: Current Amazon page lists $39.99 (vs ~$24.99 seen earlier); still a Skip for espresso.</li>
-<li>Optional add-ons: Hario V60 02 White Paper Filters (100ct, $5.00 Amazon) for cleaner taste when restocking; Hario 600ml Glass Range Server ($15.45 Amazon) if buying separately.</li>
-        </ul>
+        <h3>Key Buying &amp; Price Notes</h3>
+        <ul><li>Grinder + espresso combo machines exist, but built-in grinders are notoriously hard to dial in and limit upgrades — a dedicated grinder is strongly recommended.</li>
+<li>Espresso dial-in note: Budget countertop electrics (&lt;$160) and budget portable capsules (&lt;$35) are great for pour-over/AeroPress but cannot reliably dial in unpressurized espresso. For espresso under $120, choose Manual Budget (Timemore C3 ESP $68), Manual Mid (KINGrinder K6 $109), or Portable Premium (Femobook A2 $109).</li>
+<li>KINGrinder K6: Verified at $109.00 on Amazon (much lower than ~$171 seen at small sellers).</li>
+<li>Hario V60 Ceramic 02 Set ($44.50): Currently Sold Out on Hario USA (available on Amazon for $54.50, or pair a standalone dripper with the $15.45 glass server).</li>
+<li>Timemore Black Mirror Mini Scale: $55.20 via Timemore Google Shopping promo (Timemore&#x27;s direct page also lists $69.00 sale / $79.00 regular).</li>
+<li>Varia VS3 ($269.90 official; also $239.00 at Whole Latte Love) &amp; OutIn Fino ($159.99 at Best Buy vs $179.99 Amazon) &amp; Femobook A2 ($109.00 direct vs $139.00 Amazon).</li></ul>
       </div>
     </div>
 
-    <div class="panel-shortlist">
-      <h2 class="section-heading">📋 Full Shortlist (17 Items)</h2>
+    <!-- PANEL 2: MANUAL GRINDERS -->
+    <div class="view-panel panel-manual">
+      <h2 class="sec-title">Manual Grinders — 3 Tiers × 5 Options (15)</h2>
+      <p class="sec-sub">Price bands: Budget &lt;$80 · Mid $80–$180 · Premium $180+. Tap any tier filter above to narrow.</p>
+      
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Product</th>
+            <th class="num">Price</th>
+            <th>Seller / Link</th>
+            <th>Espresso?</th>
+            <th>Key Specs</th>
+            <th>Pro</th>
+            <th>Con</th>
+            <th class="center">Pick</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$80)</span></td>
+          <td class="prod-cell"><strong>KINGrinder P0</strong></td>
+          <td class="price-cell">$29.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0CMPT7J26" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.8★ (402); 38mm stainless conical burr, ABS body, 30 clicks/turn</td>
+          <td class="pro-cell">Cheapest legit stainless burr grinder; great for AeroPress &amp; pour-over</td>
+          <td class="con-cell">Plastic body; steps too coarse for dialing in espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$80)</span></td>
+          <td class="prod-cell"><strong>KINGrinder P2</strong></td>
+          <td class="price-cell">$55.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0CMPSFHV8" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.7★ (395); 7-core stainless burr, lightweight ABS body</td>
+          <td class="pro-cell">Heptagonal burr handles espresso &amp; filter at a rock-bottom price</td>
+          <td class="con-cell">Lightweight ABS body &amp; small capacity; internal adjustment</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$80)</span></td>
+          <td class="prod-cell"><strong>TIMEMORE Chestnut C3S</strong></td>
+          <td class="price-cell">$63.20</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0CC4ZNBKL" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.6★ (378); S2C 38mm stainless burr, all-metal body</td>
+          <td class="pro-cell">Sturdy all-metal build with clean pour-over &amp; AeroPress grind</td>
+          <td class="con-cell">Click steps are too wide to fine-tune espresso shots</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$80)</span></td>
+          <td class="prod-cell"><strong>TIMEMORE Chestnut C3 ESP</strong></td>
+          <td class="price-cell">$68.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0CC528S8D" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.6★ (150); S2C stainless burr, 30 clicks/turn (23 μm/click), all-metal</td>
+          <td class="pro-cell">Best sub-$80 espresso-capable all-metal hand grinder ($68 vs $99 list)</td>
+          <td class="con-cell">Internal dial; slower cranking on light-roast espresso</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$80)</span></td>
+          <td class="prod-cell"><strong>1Zpresso Q Air</strong></td>
+          <td class="price-cell">$69.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0CJ4YFMQ9" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.6★ (174); heptagonal stainless burr, ultra-compact polycarbonate body</td>
+          <td class="pro-cell">Fits right inside an AeroPress plunger; great travel pour-over grinder</td>
+          <td class="con-cell">Small 15–20g capacity; not built for fine espresso dial-in</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($80–$180)</span></td>
+          <td class="prod-cell"><strong>KINGrinder K2</strong></td>
+          <td class="price-cell">$88.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0GHWFTRKG" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.7★ (164); 48mm stainless conical burr, 18 μm/click, aluminum body</td>
+          <td class="pro-cell">Big 48mm burrs grind fast for espresso &amp; filter under $90</td>
+          <td class="con-cell">Internal adjustment dial &amp; smaller 20–25g capacity than K6</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($80–$180)</span></td>
+          <td class="prod-cell"><strong>KINGrinder K6</strong></td>
+          <td class="price-cell">$109.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0GKFDZ725" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.6★ (1.1K); 48mm heptagonal burr, 16 μm/click, external dial (60/turn)</td>
+          <td class="pro-cell">Unbeatable value at $109 on Amazon (vs ~$171 small sellers); espresso to V60</td>
+          <td class="con-cell">External dial can be bumped; zero point is tricky to reset</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($80–$180)</span></td>
+          <td class="prod-cell"><strong>1Zpresso J</strong></td>
+          <td class="price-cell">$139.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0C2YYBLC1" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.5★ (423); 48mm stainless burr, 25 μm/click, 35–40g capacity</td>
+          <td class="pro-cell">Fast, sturdy 1Zpresso build quality for pour-over, AeroPress &amp; basic espresso</td>
+          <td class="con-cell">Internal dial and coarser steps than K6 or J-Ultra for espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($80–$180)</span></td>
+          <td class="prod-cell"><strong>1Zpresso THE X</strong></td>
+          <td class="price-cell">$159.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0HKS4XZM7" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">External dial, 11.1 μm/click (90 clicks/turn), slim grip body</td>
+          <td class="pro-cell">Ultra-fine 11.1 μm steps give true espresso precision under $160</td>
+          <td class="con-cell">Newer model with few reviews; smaller burrs than J-Ultra</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($80–$180)</span></td>
+          <td class="prod-cell"><strong>TIMEMORE Chestnut S3</strong></td>
+          <td class="price-cell">$159.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.timemore.com/products/timemore-manual-coffee-grinder-chestnut-s3" target="_blank" rel="noopener noreferrer">Timemore ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.9★ (1K+); S2C890 burr, 15 μm/click external point-to-point dial, folding handle</td>
+          <td class="pro-cell">Flagship Timemore unibody with crisp external dial &amp; high clarity</td>
+          <td class="con-cell">Slightly heavier; $50 more than KINGrinder K6 for similar steps</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($180+)</span></td>
+          <td class="prod-cell"><strong>1Zpresso J-Ultra</strong></td>
+          <td class="price-cell">$199.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0CKYDV932" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.6★ (444); 48mm coated burr, 8 μm/click external dial, magnetic cup, case</td>
+          <td class="pro-cell">Gold-standard espresso hand grinder (8 μm steps) with magnetic catch cup</td>
+          <td class="con-cell">Hand-cranking light roasts for multiple espresso shots takes effort</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($180+)</span></td>
+          <td class="prod-cell"><strong>1Zpresso K-Ultra</strong></td>
+          <td class="price-cell">$259.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0CC4LXF1Z" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.6★ (443); 48mm heptagonal burr, 20 μm/click external dial, magnetic cup</td>
+          <td class="pro-cell">Top all-rounder if pour-over clarity matters as much as espresso</td>
+          <td class="con-cell">20 μm clicks are less granular than J-Ultra (8 μm) for fussy espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($180+)</span></td>
+          <td class="prod-cell"><strong>Kinu M47 Simplicity</strong></td>
+          <td class="price-cell">$299.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://coffeeroastco.com/es/products/kinu-m47-simplicity-manual-coffee-bean-grinder" target="_blank" rel="noopener noreferrer">CoffeeRoastCo ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">47mm Black Fusion conical burrs, stepless micrometric dial, stainless body</td>
+          <td class="pro-cell">True stepless German-engineered precision &amp; built to last a lifetime</td>
+          <td class="con-cell">Heavy (1.85 kg) and pricey; ABS catch cup instead of stainless</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($180+)</span></td>
+          <td class="prod-cell"><strong>Comandante C40 MK3 Nitro Blade</strong></td>
+          <td class="price-cell">$318.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B06XPVNY9T" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-lim">Limited</span></td>
+          <td class="specs-cell">High-nitrogen stainless Nitro Blade burrs, wood veneer body, glass jars</td>
+          <td class="pro-cell">Legendary pour-over flavor uniformity &amp; build heritage</td>
+          <td class="con-cell">Internal stepped clicks are wide for espresso without Red Clix add-on</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($180+)</span></td>
+          <td class="prod-cell"><strong>Kinu M47 Wave</strong></td>
+          <td class="price-cell">$329.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://bevora.vip/products/kinu-m47-manual-coffee-grinder-wave" target="_blank" rel="noopener noreferrer">Bevora ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">47mm Black Fusion conical burrs, stepless dial, full-metal grooved body</td>
+          <td class="pro-cell">Stepless espresso dial-in with auto-centering all-metal construction</td>
+          <td class="con-cell">Expensive &amp; over 1 kg; overkill if you mostly brew filter coffee</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+
+    <!-- PANEL 3: ELECTRIC COUNTERTOP GRINDERS -->
+    <div class="view-panel panel-electric">
+      <h2 class="sec-title">Electric Countertop Grinders — 3 Tiers × 5 Options (15)</h2>
+      <p class="sec-sub">Price bands: Budget &lt;$160 · Mid $160–$320 · Premium $320+. Note: budget countertop electrics are filter-only; step up to Mid ($200) for espresso dial-in.</p>
+      
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Product</th>
+            <th class="num">Price</th>
+            <th>Seller / Link</th>
+            <th>Espresso?</th>
+            <th>Key Specs</th>
+            <th>Pro</th>
+            <th>Con</th>
+            <th class="center">Pick</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$160)</span></td>
+          <td class="prod-cell"><strong>Cuisinart Supreme Grind DBM-8P1</strong></td>
+          <td class="price-cell">$59.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B00018RRRK" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.2★ (49.7K); 18 settings, flat-plate burrs, 8 oz hopper</td>
+          <td class="pro-cell">Inexpensive, widely available entry grinder for basic drip coffee</td>
+          <td class="con-cell">Loud, high static &amp; lots of fines — not suitable for espresso or clean V60</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$160)</span></td>
+          <td class="prod-cell"><strong>KRUPS Precision Burr</strong></td>
+          <td class="price-cell">$69.39</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B07Q622YLB" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.1★ (7.5K); 12 settings, 8 oz hopper, auto-stop</td>
+          <td class="pro-cell">Simple cup selector and compact footprint for casual drip/French press</td>
+          <td class="con-cell">Limited 12-step range produces uneven grounds for V60 or espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$160)</span></td>
+          <td class="prod-cell"><strong>Bodum Bistro Conical Burr</strong></td>
+          <td class="price-cell">$79.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0043095WW" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">3.7★ (8.4K); stainless conical burrs, 12 settings, borosilicate glass catcher</td>
+          <td class="pro-cell">Glass catch bin cuts static vs cheap plastic grinders</td>
+          <td class="con-cell">Only 12 coarse steps; cannot dial in espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$160)</span></td>
+          <td class="prod-cell"><strong>OXO Brew Conical Burr</strong></td>
+          <td class="price-cell">$109.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0CM9Z6HYF" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.2★ (23.7K); 40mm stainless conical burrs, 15 settings + micro, timed dosing</td>
+          <td class="pro-cell">Quiet, clean workflow and great value for drip, AeroPress &amp; pour-over</td>
+          <td class="con-cell">Cannot grind fine or consistently enough for unpressurized espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$160)</span></td>
+          <td class="prod-cell"><strong>Baratza Encore</strong></td>
+          <td class="price-cell">$149.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B007F183LK" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.1★ (16.7K); 40mm conical steel burrs, 40 stepped settings, repairable</td>
+          <td class="pro-cell">Benchmark budget filter grinder with lifelong parts support</td>
+          <td class="con-cell">Not espresso-capable (step up to Encore ESP or Opus 2 at $200 for espresso)</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-mid row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($160–$320)</span></td>
+          <td class="prod-cell"><strong>Fellow Opus 2</strong></td>
+          <td class="price-cell">$199.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://fellowproducts.com/products/opus-2-conical-burr-grinder" target="_blank" rel="noopener noreferrer">Fellow ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.5★ (297); 48mm conical steel burrs, stepless dial, anti-static, 54/58mm cup</td>
+          <td class="pro-cell">True stepless dial-in for espresso, AeroPress &amp; V60 with near-zero retention</td>
+          <td class="con-cell">Plastic housing and louder than hand grinders</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($160–$320)</span></td>
+          <td class="prod-cell"><strong>Baratza Encore ESP</strong></td>
+          <td class="price-cell">$199.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.baratza.com/en-us/product/encoretm-esp-zcg495" target="_blank" rel="noopener noreferrer">Baratza ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">40mm steel conical burrs, 40 steps (1–20 espresso, 21–40 filter), dosing cup</td>
+          <td class="pro-cell">Proven, easy-to-repair all-rounder; buy direct/mainstream to avoid sketchy listings</td>
+          <td class="con-cell">Stepped dial (less granular than Opus 2 stepless) and noisier</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($160–$320)</span></td>
+          <td class="prod-cell"><strong>Breville Smart Grinder Pro (BCG820BSS)</strong></td>
+          <td class="price-cell">$199.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B00OXGXW8O" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.5★ (7.1K); conical steel burrs, 60 settings, LCD timed dosing, portafilter cradles</td>
+          <td class="pro-cell">Direct portafilter grinding with programmable shot timer at $200</td>
+          <td class="con-cell">Higher retention and clumping than newer single-dose grinders</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($160–$320)</span></td>
+          <td class="prod-cell"><strong>Baratza Virtuoso+</strong></td>
+          <td class="price-cell">$249.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.seattlecoffeegear.com/products/baratza-virtuoso-coffee-grinder" target="_blank" rel="noopener noreferrer">Seattle Coffee Gear ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.7★ (698); 40mm M2 conical burrs, 40 settings, 0.1s digital timer</td>
+          <td class="pro-cell">Cleaner pour-over grind and metal accents over base Encore</td>
+          <td class="con-cell">Not built for espresso dial-in; $50 more than Opus 2 / Encore ESP</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($160–$320)</span></td>
+          <td class="prod-cell"><strong>Varia VS3 (2nd Gen)</strong></td>
+          <td class="price-cell">$269.90</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.variabrewing.com/products/varia-vs3-grinder" target="_blank" rel="noopener noreferrer">Varia Brewing ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.7★ (105); 38mm stainless conical burrs, stepless 20 μm, CNC aluminum body</td>
+          <td class="pro-cell">Sleek all-metal single-doser with ultra-low retention (also $239 at Whole Latte Love)</td>
+          <td class="con-cell">Slower grind speed than 64mm flat-burr rivals</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($320+)</span></td>
+          <td class="prod-cell"><strong>DF64 Gen 2 (V2.7)</strong></td>
+          <td class="price-cell">$384.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://dfgrinders.com/products/df64-coffee-grinder" target="_blank" rel="noopener noreferrer">DF Grinders ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.9★ (137); 64mm flat burrs (Red Titanium), stepless, plasma ionizer, bellows</td>
+          <td class="pro-cell">Best value 64mm flat-burr single-doser; excels at both espresso &amp; pour-over</td>
+          <td class="con-cell">Loud motor and industrial bellows aesthetic</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($320+)</span></td>
+          <td class="prod-cell"><strong>Baratza Sette 270</strong></td>
+          <td class="price-cell">$399.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B01G82WVZ0" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">40mm Etzinger conical burrs, 270 macro/micro settings, 3.5–5.5g/sec</td>
+          <td class="pro-cell">Blazing-fast straight-through espresso grinding with near-zero retention</td>
+          <td class="con-cell">Very loud gearbox; less ideal for coarse pour-over</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($320+)</span></td>
+          <td class="prod-cell"><strong>Fellow Ode Gen 2</strong></td>
+          <td class="price-cell">$399.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0BLRMCM9Y" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">64mm Gen 2 flat burrs, 31 settings, anti-static ionizer, quiet motor</td>
+          <td class="pro-cell">Outstanding pour-over &amp; AeroPress clarity with quiet, sleek design</td>
+          <td class="con-cell">Explicitly NOT for espresso (filter-only grind range)</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($320+)</span></td>
+          <td class="prod-cell"><strong>TIMEMORE Sculptor 064S Gen 2</strong></td>
+          <td class="price-cell">$429.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.timemore.com/products/timemore-electric-coffee-grinder-sculptor-064s-gen2" target="_blank" rel="noopener noreferrer">Timemore ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">64mm flat burrs, stepless, variable 800–1600 RPM, rotary knocker</td>
+          <td class="pro-cell">Quiet brushless motor + variable RPM for espresso &amp; filter ($429 vs $650 list)</td>
+          <td class="con-cell">Pre-order / newer Gen 2 availability; compact hopper</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($320+)</span></td>
+          <td class="prod-cell"><strong>Eureka Mignon Specialita</strong></td>
+          <td class="price-cell">$599.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B086WQ6YCK" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">55mm hardened steel flat burrs, stepless, sound-insulated, touchscreen timer</td>
+          <td class="pro-cell">Whisper-quiet Italian café build quality for dedicated espresso</td>
+          <td class="con-cell">Hopper-fed design makes switching between espresso &amp; V60 tedious</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+
+    <!-- PANEL 4: PORTABLE CAPSULE ELECTRIC GRINDERS -->
+    <div class="view-panel panel-portable">
+      <h2 class="sec-title">Portable Capsule Electric Grinders — 3 Tiers × 5 Options (15)</h2>
+      <p class="sec-sub">Price bands: Budget &lt;$35 · Mid $35–$65 · Premium $65+. For real espresso dial-in in a cordless capsule, step up to the Premium tier.</p>
+      
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Product</th>
+            <th class="num">Price</th>
+            <th>Seller / Link</th>
+            <th>Espresso?</th>
+            <th>Key Specs</th>
+            <th>Pro</th>
+            <th>Con</th>
+            <th class="center">Pick</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$35)</span></td>
+          <td class="prod-cell"><strong>Vevok Chef Portable Electric (Black)</strong></td>
+          <td class="price-cell">$24.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0FQJCZ2KH" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">3.5★ (19); USB rechargeable conical burr, one-button auto-stop</td>
+          <td class="pro-cell">Ultra-cheap compact travel grinder for camping or office AeroPress</td>
+          <td class="con-cell">Uneven grind distribution and plastic feel; poor for espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$35)</span></td>
+          <td class="prod-cell"><strong>Portable Electric Burr (30 Settings)</strong></td>
+          <td class="price-cell">$24.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0HBJBP6ZP" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">3.6★ (14); 30-setting rechargeable capsule burr grinder</td>
+          <td class="pro-cell">Low-cost cordless grinder for basic travel drip or French press</td>
+          <td class="con-cell">Low rating &amp; inconsistent fine grinds; skip for espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$35)</span></td>
+          <td class="prod-cell"><strong>Tobefort Portable Electric (38 Settings)</strong></td>
+          <td class="price-cell">$26.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0FMXZDK48" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">38 external settings, ceramic conical burr, USB-C rechargeable</td>
+          <td class="pro-cell">Very cheap with external rotary dial for coarse-to-medium travel brews</td>
+          <td class="con-cell">Ceramic burr produces uneven fines/boulders; cannot dial in espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$35)</span></td>
+          <td class="prod-cell"><strong>LAMIDO E96T Portable Electric</strong></td>
+          <td class="price-cell">$27.97</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0FTSJN8NR" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.1★ (239); USB-C rechargeable conical burr, matte black</td>
+          <td class="pro-cell">Most-reviewed sub-$30 capsule grinder; decent for travel AeroPress</td>
+          <td class="con-cell">Slow motor and lacks precision for true espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$35)</span></td>
+          <td class="prod-cell"><strong>MERTTURM Portable Electric (90 Settings)</strong></td>
+          <td class="price-cell">$29.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0H2HZRCRF" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.2★ (131); 90 settings, battery display, 18 cups/charge</td>
+          <td class="pro-cell">Best-featured sub-$35 capsule (battery readout, 90 steps, solid reviews)</td>
+          <td class="con-cell">Still a budget capsule motor; fine for AeroPress/V60, not real espresso</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-mid row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($35–$65)</span></td>
+          <td class="prod-cell"><strong>CIRCLE JOY Cordless Stainless Burr</strong></td>
+          <td class="price-cell">$37.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0H3N64MML" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-lim">Limited</span></td>
+          <td class="specs-cell">4.3★ (178); stainless steel conical burr, 90-level external dial, USB-C</td>
+          <td class="pro-cell">Steel conical burr (better than ceramic) + 90 external steps under $40</td>
+          <td class="con-cell">Can manage pressurized espresso baskets; tight for unpressurized dial-in</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($35–$65)</span></td>
+          <td class="prod-cell"><strong>Miranox Portable Electric</strong></td>
+          <td class="price-cell">$38.39</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.walmart.com/ip/21734016360" target="_blank" rel="noopener noreferrer">Walmart (ToollynVault) ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">Conical burr, USB-C rechargeable, adjustable grind</td>
+          <td class="pro-cell">Compact cordless form factor at a low price</td>
+          <td class="con-cell">No customer reviews &amp; third-party marketplace seller; skip for espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($35–$65)</span></td>
+          <td class="prod-cell"><strong>Vevok Chef Rechargeable Stainless Burr</strong></td>
+          <td class="price-cell">$39.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/VEVOK-CHEF-Adjustable-One-Button-Rechargeable/dp/B0FQJCQJ7B" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.3★ (15); stainless steel burr, one-button auto-stop, USB-C</td>
+          <td class="pro-cell">Upgraded stainless burr over the $24.99 Vevok model</td>
+          <td class="con-cell">Few reviews and still inconsistent for espresso dial-in</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($35–$65)</span></td>
+          <td class="prod-cell"><strong>Dual-Bearing CNC Burr Portable (50-Mesh)</strong></td>
+          <td class="price-cell">$42.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0H87D64NB" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-lim">Limited</span></td>
+          <td class="specs-cell">4.8★ (9); dual-bearing CNC burr, stepless internal dial, reverse anti-jam</td>
+          <td class="pro-cell">Stepless adjustment + dual-bearing shaft + anti-jam reverse under $45</td>
+          <td class="con-cell">Tiny 20g capacity and very few reviews (no-name brand)</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($35–$65)</span></td>
+          <td class="prod-cell"><strong>Kiramikan Portable Electric</strong></td>
+          <td class="price-cell">$49.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/Electric-Portable-Rechargeable-Adjustable-Coarseness/dp/B0GYZPLTZ2" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-no">Filter Only</span></td>
+          <td class="specs-cell">4.1★ (13); ceramic conical burr, USB-C rechargeable, auto shut-off</td>
+          <td class="pro-cell">Portable USB-C operation with auto shut-off</td>
+          <td class="con-cell">Overpriced for ceramic burrs &amp; loose tolerances; poor for espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($65+)</span></td>
+          <td class="prod-cell"><strong>Femobook A2 Portable Electric</strong></td>
+          <td class="price-cell">$109.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.femobook.com/products/a2-electric-coffee-grinder" target="_blank" rel="noopener noreferrer">Femobook ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.9★ (15); stainless steel burr, magnetic cup, 4000mAh battery (80 brews)</td>
+          <td class="pro-cell">True precision cordless grinder with huge battery ($109 direct vs $139 Amazon)</td>
+          <td class="con-cell">Compact single-dose capacity (35g); slower than countertop plug-in mills</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($65+)</span></td>
+          <td class="prod-cell"><strong>TIMEMORE Portable Electric Metal Body</strong></td>
+          <td class="price-cell">$135.14</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0F7R9Z7M8" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.7★ (212); all-metal body, 30 settings, auto-stop &amp; clog protection</td>
+          <td class="pro-cell">Proven Timemore build with 200+ strong reviews &amp; Amazon convenience</td>
+          <td class="con-cell">30 steps are slightly coarser than dedicated espresso grinders</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($65+)</span></td>
+          <td class="prod-cell"><strong>OutIn Fino Portable Electric</strong></td>
+          <td class="price-cell">$159.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.bestbuy.com/product/outin-fino-portable-electric-coffee-grinder-with-28-grind-sizes-tundra-brown/JL2XJ7J37C/sku/11777627" target="_blank" rel="noopener noreferrer">Best Buy ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.8★ (54); 38mm 7-core stainless burr, 28-pos dial, collapsible hopper</td>
+          <td class="pro-cell">Fast-charge cordless espresso/pour-over grinder ($159.99 Best Buy vs $179.99 Amazon)</td>
+          <td class="con-cell">28 positions can feel tight when dialing in tricky light-roast espresso</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($65+)</span></td>
+          <td class="prod-cell"><strong>TIMEMORE Whirly 01S</strong></td>
+          <td class="price-cell">$169.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://homeespressoequipment.com/products/timemore-whirly-01s-portable-electric-burr-coffee-grinder" target="_blank" rel="noopener noreferrer">Home Espresso Equipment ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">42mm S2C-420-EI octagonal burr, 0.025mm/click, 60W motor, 50g hopper</td>
+          <td class="pro-cell">Big 42mm burrs grind 15g in ~30s with real espresso-to-V60 consistency</td>
+          <td class="con-cell">Smaller 1000mAh battery (~20 espresso doses per charge)</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($65+)</span></td>
+          <td class="prod-cell"><strong>TIMEMORE x MILLAB E01 Wireless</strong></td>
+          <td class="price-cell">$259.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://millab.com/products/timemore-x-millab-wireless-portable-electric-coffee-grinder" target="_blank" rel="noopener noreferrer">Millab ↗</a></td>
+          <td class="center"><span class="pill esp-yes">Espresso ✓</span></td>
+          <td class="specs-cell">4.6★ (26); 42mm S2C890 burr, 60 steps (25 μm), 5000mAh (130+ brews)</td>
+          <td class="pro-cell">Flagship cordless grinder built by Sculptor team with massive battery</td>
+          <td class="con-cell">Costs more than a countertop Fellow Opus 2 or 1Zpresso J-Ultra</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+
+    <!-- PANEL 5: KETTLES -->
+    <div class="view-panel panel-kettles">
+      <h2 class="sec-title">Gooseneck Temp-Control Kettles — 3 Tiers × 5 Options (15)</h2>
+      <p class="sec-sub">Price bands: Budget &lt;$65 · Mid $65–$135 · Premium $135+. Same-tier kettle pick is included in each full-setup total.</p>
+      
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Product</th>
+            <th class="num">Price</th>
+            <th>Seller / Link</th>
+            
+            <th>Key Specs</th>
+            <th>Pro</th>
+            <th>Con</th>
+            <th class="center">Pick</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$65)</span></td>
+          <td class="prod-cell"><strong>INSMART 1.0L Gooseneck</strong></td>
+          <td class="price-cell">$29.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.walmart.com/ip/17984221808" target="_blank" rel="noopener noreferrer">Walmart ↗</a></td>
+          
+          <td class="specs-cell">1.0L, 1000W, 7 temp presets (113–212°F), 304 stainless, auto shut-off</td>
+          <td class="pro-cell">Rock-bottom $30 temp-controlled 1.0L gooseneck</td>
+          <td class="con-cell">Slower 1000W heater and preset-only (no 1°F dial)</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$65)</span></td>
+          <td class="prod-cell"><strong>Veikekiy 1.0L Gooseneck</strong></td>
+          <td class="price-cell">$43.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0HP9JVPR7" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          
+          <td class="specs-cell">1.0L, 1200W, ±1°F control (104–212°F), 1–24h keep warm</td>
+          <td class="pro-cell">Exact ±1°F control and long keep-warm under $45 on Amazon</td>
+          <td class="con-cell">Lesser-known off-brand with limited long-term track record</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$65)</span></td>
+          <td class="prod-cell"><strong>Behome 1.0L Gooseneck</strong></td>
+          <td class="price-cell">$47.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Walmart ↗</a></td>
+          
+          <td class="specs-cell">1.0L, 1200W, ±1°F precision dial temp control, keep warm</td>
+          <td class="pro-cell">Exact ±1°F dial control + full 1.0L capacity under $50</td>
+          <td class="con-cell">Off-brand with shorter track record than OXO or Fellow</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$65)</span></td>
+          <td class="prod-cell"><strong>HIYAKOI 0.8L Gooseneck</strong></td>
+          <td class="price-cell">$55.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0D9NSNKDR" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          
+          <td class="specs-cell">4.4★ (595); 0.8L, 1200W, ±1°F control, built-in brew timer, 12h warm</td>
+          <td class="pro-cell">Well-reviewed (595 ratings) budget kettle with built-in brew timer</td>
+          <td class="con-cell">Smaller 0.8L capacity than Behome ($8 more)</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-budget">
+          <td class="tier-cell"><span class="tier-tag tag-budget">Budget (&lt;$65)</span></td>
+          <td class="prod-cell"><strong>Mecity 0.8L Gooseneck</strong></td>
+          <td class="price-cell">$59.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.walmart.com/ip/20486464214" target="_blank" rel="noopener noreferrer">Walmart ↗</a></td>
+          
+          <td class="specs-cell">0.8L, 1500W fast boil, 6 presets (incl. 200°F), 2-hr keep warm</td>
+          <td class="pro-cell">Fast 1500W heating and handy 200°F pour-over preset</td>
+          <td class="con-cell">Presets only (no ±1°F dial) and smaller 0.8L capacity</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($65–$135)</span></td>
+          <td class="prod-cell"><strong>Cosori Electric Gooseneck (CO108-NK)</strong></td>
+          <td class="price-cell">$69.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://cosori.com/products/electric-gooseneck-kettle-co108-nk" target="_blank" rel="noopener noreferrer">Cosori ↗</a></td>
+          
+          <td class="specs-cell">4.6★ (58); 0.8L stainless gooseneck, 5 presets, 60-min hold</td>
+          <td class="pro-cell">Trusted budget brand with sturdy build and steady pour</td>
+          <td class="con-cell">5 fixed presets only (no 1-degree dial)</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($65–$135)</span></td>
+          <td class="prod-cell"><strong>Greater Goods Morning Bloom 0.8L</strong></td>
+          <td class="price-cell">$79.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0BZFHLZVK" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          
+          <td class="specs-cell">4.7★ (51); 0.8L, 1200W, ±1°F dial (104–212°F), brew timer, 60-min hold</td>
+          <td class="pro-cell">Plastic-free water path, counterbalanced handle &amp; built-in timer at $80</td>
+          <td class="con-cell">Smaller 0.8L capacity than OXO or Bonavita</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($65–$135)</span></td>
+          <td class="prod-cell"><strong>Bonavita 1.0L Digital Variable Temp</strong></td>
+          <td class="price-cell">$99.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B005YR0F40" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          
+          <td class="specs-cell">1.0L, 1200W, ±1°F (140–208°F) + 6 presets, 60-min hold, brew timer</td>
+          <td class="pro-cell">Classic café workhorse with reliable 1-degree control &amp; 1.0L size</td>
+          <td class="con-cell">Dated plastic base styling compared to OXO or Fellow</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-mid row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($65–$135)</span></td>
+          <td class="prod-cell"><strong>OXO Brew Adjustable Temp Pour-Over 1.0L</strong></td>
+          <td class="price-cell">$119.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.oxo.com/shop/coffee-beverage/coffee-beverage/tea-kettles/adjustable-temperature-pour-over-kettle.html" target="_blank" rel="noopener noreferrer">OXO ↗</a></td>
+          
+          <td class="specs-cell">4.6★ (193); 1.0L, 1500W fast heat, ±1°F dial, brew timer, 30-min hold</td>
+          <td class="pro-cell">Best mid-tier all-rounder: fast 1500W boil, comfy balanced pour &amp; OXO reliability</td>
+          <td class="con-cell">Utilitarian look compared to Fellow Stagg EKG</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-mid">
+          <td class="tier-cell"><span class="tier-tag tag-mid">Mid ($65–$135)</span></td>
+          <td class="prod-cell"><strong>Fellow Stagg EKG (Refurbished / Rebrew)</strong></td>
+          <td class="price-cell">$132.00</td>
+          <td class="link-cell"><a class="open-btn" href="https://fellowproducts.com/products/refurbished-stagg-ekg-electric-kettle" target="_blank" rel="noopener noreferrer">Fellow (Rebrew) ↗</a></td>
+          
+          <td class="specs-cell">4.3★ (111); 0.9L, 1200W, ±1°F PID control, 60-min hold, 1-yr functional warranty</td>
+          <td class="pro-cell">Iconic Stagg EKG pour control for $68 less than Pro retail</td>
+          <td class="con-cell">Final sale (no returns); minor cosmetic flaws not covered; stock fluctuates</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($135+)</span></td>
+          <td class="prod-cell"><strong>Brewista Artisan 1.0L Gooseneck</strong></td>
+          <td class="price-cell">$159.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.brewistabrand.co/products/brewista-artisan-kettle" target="_blank" rel="noopener noreferrer">Brewista ↗</a></td>
+          
+          <td class="specs-cell">4.8★ (141); 1.0L, ±1°F (104–212°F), ultra-slim spout, brew timer</td>
+          <td class="pro-cell">Barista-favorite ultra-slim spout &amp; full 1.0L capacity at $40 below Stagg Pro</td>
+          <td class="con-cell">Touch-capacitive base buttons can be finicky with wet hands</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($135+)</span></td>
+          <td class="prod-cell"><strong>Fellow Stagg EKG (0.9L)</strong></td>
+          <td class="price-cell">$179.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://fellowproducts.com/products/stagg-ekg-electric-pour-over-kettle" target="_blank" rel="noopener noreferrer">Fellow ↗</a></td>
+          
+          <td class="specs-cell">4.6★ (4.4K+); 0.9L, 1200W, ±1°F PID dial, 60-min hold, stopwatch</td>
+          <td class="pro-cell">Same legendary precision pour &amp; sleek body as Pro for $20 less</td>
+          <td class="con-cell">Lacks Pro&#x27;s color LCD, boil scheduling &amp; WiFi firmware updates</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($135+)</span></td>
+          <td class="prod-cell"><strong>Brewista X Series 0.8L Gooseneck</strong></td>
+          <td class="price-cell">$189.99</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.brewistabrand.co/products/brewista-x-series-kettle" target="_blank" rel="noopener noreferrer">Brewista ↗</a></td>
+          
+          <td class="specs-cell">4.9★ (15); 0.8L, 1° dial, LCD display, flash boil, 3 keep-warm modes</td>
+          <td class="pro-cell">Upgraded Brewista with tactile dial &amp; automatic resume mode</td>
+          <td class="con-cell">Smaller 0.8L size and fewer reviews than Artisan or Stagg</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        <tr class="tier-premium row-pick">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($135+)</span></td>
+          <td class="prod-cell"><strong>Fellow Stagg EKG Pro (0.9L)</strong></td>
+          <td class="price-cell">$199.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/Fellow-Stagg-Electric-Gooseneck-Kettle/dp/B0BF7DXLBF" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          
+          <td class="specs-cell">4.4★ (601); 0.9L, 1200W, ±1°F, color LCD, scheduling, brew timer, WiFi</td>
+          <td class="pro-cell">Gold-standard pour ergonomics, morning boil scheduling &amp; countertop design</td>
+          <td class="con-cell">Expensive ($152 over Behome for similar brew temp accuracy)</td>
+          <td class="center"><span class="pill pick-pill">★ PICK</span></td>
+        </tr>
+        <tr class="tier-premium">
+          <td class="tier-cell"><span class="tier-tag tag-premium">Premium ($135+)</span></td>
+          <td class="prod-cell"><strong>Fellow Stagg EKG Pro Studio (0.9L)</strong></td>
+          <td class="price-cell">$229.95</td>
+          <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0BSVRNXWK" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+          
+          <td class="specs-cell">0.9L, glass base, metal dial/accents, color LCD, scheduling, WiFi</td>
+          <td class="pro-cell">Luxury glass-and-metal upgrade to Stagg EKG Pro</td>
+          <td class="con-cell">Purely cosmetic upgrade for +$30 over regular Stagg EKG Pro</td>
+          <td class="center"><span class="muted">—</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+
+    <!-- PANEL 6: SHARED POUR-OVER KIT -->
+    <div class="view-panel panel-pourover">
+      <h2 class="sec-title">Shared Pour-Over Kit &amp; Accessories (4)</h2>
+      <p class="sec-sub">Hario V60 Ceramic 02 Set ($44.50) + Timemore Black Mirror Mini Scale ($55.20) = $99.70 shared base included in all 9 full-setup totals.</p>
       <div class="table-wrap">
-        <table class="shortlist-table">
+        <table class="data-table">
           <thead>
             <tr>
-              <th>Category</th>
+              <th>Group</th>
               <th>Product</th>
-              <th class="num">Price (USD)</th>
+              <th class="num">Price</th>
               <th>Seller / Link</th>
-              <th>Type / Key Specs</th>
-              <th>Pros</th>
-              <th>Cons</th>
-              <th>Pick?</th>
+              <th>Key Specs</th>
+              <th>Pro</th>
+              <th>Con</th>
+              <th class="center">Status</th>
             </tr>
           </thead>
           <tbody>
             
-      <tr class="row-rec">
-        <td class="cat-cell">Grinder</td>
-        <td class="prod-cell"><strong>1Zpresso J-Ultra</strong></td>
-        <td class="price-cell">$199.00</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/1Zpresso-J-Ultra-Iron-Gray-Adjustable/dp/B0CKYDV932" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
-        <td class="specs-cell">Manual conical burr (coated), 8-micron clicks, external dial, 35–40g magnetic catch cup, foldable handle; 4.6★ (444)</td>
-        <td class="pros-cell">Best-in-class espresso dial-in (8 μm/click), rock-solid build, fast magnetic catch cup, includes travel case, silent</td>
-        <td class="cons-cell">Manual hand-cranking required (tiring for back-to-back light-roast espresso shots)</td>
-        <td class="pick-cell"><span class="badge rec">Recommended (Manual)</span></td>
-      </tr>
-      <tr class="">
-        <td class="cat-cell">Grinder</td>
-        <td class="prod-cell"><strong>KINGrinder K6</strong></td>
-        <td class="price-cell">$109.00</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/%E3%80%90Sliver%E3%80%91KINGrinder-Straight-Handle-Consistency-Stainless/dp/B0GKFDZ725" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
-        <td class="specs-cell">Manual 48mm stainless conical burr, 16-micron clicks (60/turn), external dial, 30–35g capacity; 4.6★ (1.1K)</td>
-        <td class="pros-cell">Great value at $109 on Amazon (found much lower than ~$171 at small sellers); handles espresso, AeroPress &amp; pour-over</td>
-        <td class="cons-cell">Step below 1Zpresso J-Ultra (16 μm vs 8 μm steps); dial can be bumped; harder to reset zero</td>
-        <td class="pick-cell"><span class="badge alt">Runner-up (Budget Manual)</span></td>
-      </tr>
-      <tr class="row-rec">
-        <td class="cat-cell">Grinder</td>
-        <td class="prod-cell"><strong>Fellow Opus 2</strong></td>
-        <td class="price-cell">$199.95</td>
-        <td class="link-cell"><a class="open-btn" href="https://fellowproducts.com/products/opus-2-conical-burr-grinder" target="_blank" rel="noopener noreferrer">Fellow ↗</a></td>
-        <td class="specs-cell">Electric 48mm stainless conical burr, stepless dial, anti-static ionizer, auto-stop, 54/58mm espresso dosing cup; 4.5★ (297)</td>
-        <td class="pros-cell">True stepless adjustment for espresso + AeroPress + pour-over, near-zero retention, anti-static, 2-yr warranty; also at Best Buy &amp; Seattle Coffee Gear</td>
-        <td class="cons-cell">Plastic body (ABS/POM), louder than hand grinders, uses counter space</td>
-        <td class="pick-cell"><span class="badge rec">Recommended (Electric)</span></td>
-      </tr>
-      <tr class="">
-        <td class="cat-cell">Grinder</td>
-        <td class="prod-cell"><strong>Baratza Encore ESP</strong></td>
-        <td class="price-cell">$199.95</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.baratza.com/en-us/product/encoretm-esp-zcg495" target="_blank" rel="noopener noreferrer">Baratza ↗</a></td>
-        <td class="specs-cell">Electric 40mm steel conical burr, 40 stepped settings (1–20 espresso resolution, 21–40 filter), 54/58mm dosing cup</td>
-        <td class="pros-cell">Proven workhorse, very repairable with cheap parts; available direct at $199.95 (also Amazon/Seattle Coffee Gear)</td>
-        <td class="cons-cell">Stepped dial (less granular than Opus 2 stepless), noisier; beware sketchy third-party discount sellers</td>
-        <td class="pick-cell"><span class="badge neutral">Alternative (Electric)</span></td>
-      </tr>
-      <tr class="row-skip">
-        <td class="cat-cell">Grinder</td>
-        <td class="prod-cell"><strong>Kiramikan Portable Electric Grinder</strong></td>
-        <td class="price-cell">$49.99</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/Electric-Portable-Rechargeable-Adjustable-Coarseness/dp/B0GYZPLTZ2" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
-        <td class="specs-cell">Capsule/portable electric, ceramic conical burr, USB-C rechargeable, auto shut-off; 4.1★ (13)</td>
-        <td class="pros-cell">Compact, cordless USB-C, budget price</td>
-        <td class="cons-cell">Very few reviews; ceramic burr &amp; loose tolerances make it poor for dialing in espresso</td>
-        <td class="pick-cell"><span class="badge skip">Skip</span></td>
-      </tr>
-      <tr class="row-skip">
-        <td class="cat-cell">Grinder</td>
-        <td class="prod-cell"><strong>Miranox Portable Electric Grinder</strong></td>
-        <td class="price-cell">$38.39</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.walmart.com/ip/21734016360" target="_blank" rel="noopener noreferrer">Walmart (ToollynVault) ↗</a></td>
-        <td class="specs-cell">Capsule/portable electric, conical burr, USB-C rechargeable, adjustable grind</td>
-        <td class="pros-cell">Low price, cordless travel size</td>
-        <td class="cons-cell">No reviews, third-party marketplace seller, cannot reliably dial in espresso</td>
-        <td class="pick-cell"><span class="badge skip">Skip</span></td>
-      </tr>
-      <tr class="row-skip">
-        <td class="cat-cell">Grinder</td>
-        <td class="prod-cell"><strong>Vevok Chef Portable Electric Grinder</strong></td>
-        <td class="price-cell">$24.99</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/VEVOK-CHEF-Adjustable-One-Button-Rechargeable/dp/B0FQJCQJ7B" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
-        <td class="specs-cell">Capsule/portable electric, stainless burr, one-button auto-stop, USB-C; 4.3★ (15)</td>
-        <td class="pros-cell">Cheap, compact for travel</td>
-        <td class="cons-cell">Uneven grind, not for espresso; note current Amazon page shows $39.99 (vs ~$24.99 seen earlier)</td>
-        <td class="pick-cell"><span class="badge skip">Skip</span></td>
-      </tr>
-      <tr class="row-skip">
-        <td class="cat-cell">Grinder</td>
-        <td class="prod-cell"><strong>Tobefort Portable Electric Grinder</strong></td>
-        <td class="price-cell">$26.99</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B0FMXZDK48" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
-        <td class="specs-cell">Capsule/portable electric, ceramic conical burr, 38 external settings, USB-C rechargeable</td>
-        <td class="pros-cell">Very cheap ($26.99), external adjustment dial, compact</td>
-        <td class="cons-cell">Ceramic burr yields uneven grind, not suitable for espresso</td>
-        <td class="pick-cell"><span class="badge skip">Skip</span></td>
-      </tr>
-      <tr class="row-rec">
-        <td class="cat-cell">Pour-Over Set</td>
-        <td class="prod-cell"><strong>Hario V60 Ceramic Pour Over Set 02</strong></td>
-        <td class="price-cell">$44.50</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.hario-usa.com/products/v60-coffee-pour-over-02-ceramic-kit" target="_blank" rel="noopener noreferrer">Hario USA ↗</a></td>
-        <td class="specs-cell">Size 02 porcelain dripper (1–4 cups), 600ml borosilicate glass server, 100 natural brown paper filters; Made in Japan</td>
-        <td class="pros-cell">All-in-one pour-over starter kit, ceramic holds heat well, classic V60 cone</td>
-        <td class="cons-cell">Currently listed Sold Out on Hario USA (also on Amazon for $54.50: amazon.com/dp/B011VZ8V8A)</td>
-        <td class="pick-cell"><span class="badge rec">Recommended</span></td>
-      </tr>
-      <tr class="row-rec">
-        <td class="cat-cell">Scale</td>
-        <td class="prod-cell"><strong>Timemore Black Mirror Mini</strong></td>
-        <td class="price-cell">$55.20</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.timemore.com/products/timemore-coffee-scale-with-timer-basic-mini-black" target="_blank" rel="noopener noreferrer">Timemore ↗</a></td>
-        <td class="specs-cell">0.1g precision (up to 2kg), auto-timer (regular/espresso/pour-over modes), flow rate, IPX3, USB-C 760mAh; 4.8★ (372)</td>
-        <td class="pros-cell">Compact enough for espresso drip trays &amp; V60 servers, fast response, rechargeable; $55.20 promo (direct page also shows $69 sale / $79 list)</td>
-        <td class="cons-cell">Smaller platform for very wide carafes</td>
-        <td class="pick-cell"><span class="badge rec">Recommended</span></td>
-      </tr>
-      <tr class="row-rec">
-        <td class="cat-cell">Kettle</td>
-        <td class="prod-cell"><strong>Behome Electric Gooseneck Kettle (1.0L)</strong></td>
-        <td class="price-cell">$47.99</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.walmart.com/ip/18439351861" target="_blank" rel="noopener noreferrer">Walmart ↗</a></td>
-        <td class="specs-cell">1.0L electric gooseneck, ±1°F precision dial temperature control</td>
-        <td class="pros-cell">True ±1°F dial control under $50, generous 1.0L capacity, best budget value</td>
-        <td class="cons-cell">Off-brand with shorter long-term track record than Fellow/Cosori</td>
-        <td class="pick-cell"><span class="badge rec">Recommended (Budget)</span></td>
-      </tr>
-      <tr class="">
-        <td class="cat-cell">Kettle</td>
-        <td class="prod-cell"><strong>Mecity Electric Gooseneck Kettle (0.8L)</strong></td>
-        <td class="price-cell">$59.99</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.walmart.com/ip/20486464214" target="_blank" rel="noopener noreferrer">Walmart ↗</a></td>
-        <td class="specs-cell">0.8L electric gooseneck, 6 temp presets (incl. 200°F), 2-hr keep warm</td>
-        <td class="pros-cell">Handy presets including 200°F for pour-over, 2-hour keep warm</td>
-        <td class="cons-cell">Presets only (no ±1°F dial), smaller 0.8L capacity</td>
-        <td class="pick-cell"><span class="badge alt">Runner-up (Budget)</span></td>
-      </tr>
-      <tr class="">
-        <td class="cat-cell">Kettle</td>
-        <td class="prod-cell"><strong>Cosori Electric Gooseneck Kettle (CO108-NK)</strong></td>
-        <td class="price-cell">$69.99</td>
-        <td class="link-cell"><a class="open-btn" href="https://cosori.com/products/electric-gooseneck-kettle-co108-nk" target="_blank" rel="noopener noreferrer">Cosori ↗</a></td>
-        <td class="specs-cell">0.8L stainless gooseneck, 5 temp presets, 60-min hold; 4.6★ (58)</td>
-        <td class="pros-cell">Well-known budget brand, sturdy stainless build, reliable pour</td>
-        <td class="cons-cell">5 fixed presets only (no 1-degree control), $22 more than Behome</td>
-        <td class="pick-cell"><span class="badge neutral">Alternative (Mid-Budget)</span></td>
-      </tr>
-      <tr class="">
-        <td class="cat-cell">Kettle</td>
-        <td class="prod-cell"><strong>Fellow Stagg EKG (Refurbished / Rebrew)</strong></td>
-        <td class="price-cell">$132.00</td>
-        <td class="link-cell"><a class="open-btn" href="https://fellowproducts.com/collections/refurbished-gear" target="_blank" rel="noopener noreferrer">Fellow (Rebrew) ↗</a></td>
-        <td class="specs-cell">0.9L electric gooseneck, to-the-degree PID temp control, 60-min hold, 1-yr functional warranty</td>
-        <td class="pros-cell">Premium pour ergonomics &amp; PID control for $68 less than Stagg EKG Pro</td>
-        <td class="cons-cell">Final sale; minor cosmetic flaws not covered; inventory fluctuates</td>
-        <td class="pick-cell"><span class="badge alt">Upgrade Option</span></td>
-      </tr>
-      <tr class="">
-        <td class="cat-cell">Kettle</td>
-        <td class="prod-cell"><strong>Fellow Stagg EKG Pro</strong></td>
-        <td class="price-cell">$199.95</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/Fellow-Stagg-Electric-Gooseneck-Kettle/dp/B0BF7DXLBF" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
-        <td class="specs-cell">0.9L electric gooseneck, ±1°F control (135–212°F), color LCD, brew timer, scheduling, WiFi, 1200W; 4.4★ (601)</td>
-        <td class="pros-cell">Gold-standard pour control &amp; counter aesthetic, scheduling &amp; built-in brew timer</td>
-        <td class="cons-cell">Pricey ($152 more than Behome for similar brew temp accuracy)</td>
-        <td class="pick-cell"><span class="badge neutral">Splurge Option</span></td>
-      </tr>
-      <tr class="">
-        <td class="cat-cell">Accessory</td>
-        <td class="prod-cell"><strong>Hario V60 Paper Filters, Size 02 White (100ct)</strong></td>
-        <td class="price-cell">$5.00</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B001U7EOYA" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
-        <td class="specs-cell">Size 02 cone paper filters, 100-pack, white (oxygen-bleached), Made in Japan; 4.7★ (68K+)</td>
-        <td class="pros-cell">Very inexpensive ($5 vs $6.99 list); white filters impart less paper taste than natural brown</td>
-        <td class="cons-cell">Optional initially since V60 Ceramic Set already includes 100 natural brown filters</td>
-        <td class="pick-cell"><span class="badge neutral">Optional Add-on</span></td>
-      </tr>
-      <tr class="">
-        <td class="cat-cell">Accessory</td>
-        <td class="prod-cell"><strong>Hario V60 Glass Range Server 02 (600ml)</strong></td>
-        <td class="price-cell">$15.45</td>
-        <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B001O0LCPW" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
-        <td class="specs-cell">600ml heatproof borosilicate glass server, measurement markings, lid; 4.6★ (5.1K)</td>
-        <td class="pros-cell">Great standalone carafe if buying dripper separately or if Hario Ceramic Set is out of stock</td>
-        <td class="cons-cell">Redundant if buying the full Hario V60 Ceramic 02 Set (already includes a 600ml server)</td>
-        <td class="pick-cell"><span class="badge neutral">Optional Add-on</span></td>
-      </tr>
+    <tr class="row-pick">
+      <td class="tier-cell"><strong>Core Kit</strong></td>
+      <td class="prod-cell"><strong>Hario V60 Ceramic Pour Over Set 02</strong></td>
+      <td class="price-cell">$44.50</td>
+      <td class="link-cell"><a class="open-btn" href="https://www.hario-usa.com/products/v60-coffee-pour-over-02-ceramic-kit" target="_blank" rel="noopener noreferrer">Hario USA ↗</a></td>
+      <td class="specs-cell">Size 02 porcelain dripper (1–4 cups), 600ml glass server, 100 natural brown filters; Made in Japan</td>
+      <td class="pro-cell">Complete V60 starter kit in one box; ceramic retains heat well</td>
+      <td class="con-cell">Currently Sold Out on Hario USA (also $54.50 on Amazon: amazon.com/dp/B011VZ8V8A)</td>
+      <td class="center"><span class="pill pick-pill">In Totals</span></td>
+    </tr>
+    <tr class="row-pick">
+      <td class="tier-cell"><strong>Core Kit</strong></td>
+      <td class="prod-cell"><strong>Timemore Black Mirror Mini Scale</strong></td>
+      <td class="price-cell">$55.20</td>
+      <td class="link-cell"><a class="open-btn" href="https://www.timemore.com/products/timemore-coffee-scale-with-timer-basic-mini-black" target="_blank" rel="noopener noreferrer">Timemore ↗</a></td>
+      <td class="specs-cell">4.8★ (372); 0.1g accuracy (2kg max), auto-timer (espresso/V60), flow rate, IPX3, USB-C</td>
+      <td class="pro-cell">Compact enough for espresso drip trays &amp; V60; $55.20 promo (direct page also shows $69 sale/$79 list)</td>
+      <td class="con-cell">Small weighing platform for oversized carafes</td>
+      <td class="center"><span class="pill pick-pill">In Totals</span></td>
+    </tr>
+    <tr class="">
+      <td class="tier-cell"><strong>Optional Add-on</strong></td>
+      <td class="prod-cell"><strong>Hario V60 Paper Filters, Size 02 White (100ct)</strong></td>
+      <td class="price-cell">$5.00</td>
+      <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B001U7EOYA" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+      <td class="specs-cell">4.7★ (68K+); Size 02 cone filters, 100-pack, white oxygen-bleached, Made in Japan</td>
+      <td class="pro-cell">Cheap ($5 vs $6.99 list); white paper has less papery taste than brown</td>
+      <td class="con-cell">Optional upfront since V60 Ceramic Set already includes 100 brown filters</td>
+      <td class="center"><span class="pill esp-no">Optional</span></td>
+    </tr>
+    <tr class="">
+      <td class="tier-cell"><strong>Optional Add-on</strong></td>
+      <td class="prod-cell"><strong>Hario V60 Glass Range Server 02 (600ml)</strong></td>
+      <td class="price-cell">$15.45</td>
+      <td class="link-cell"><a class="open-btn" href="https://www.amazon.com/dp/B001O0LCPW" target="_blank" rel="noopener noreferrer">Amazon ↗</a></td>
+      <td class="specs-cell">4.6★ (5.1K); 600ml heatproof borosilicate glass server with lid &amp; markings</td>
+      <td class="pro-cell">Great standalone server if buying dripper separately while Ceramic Set is OOS</td>
+      <td class="con-cell">Redundant if buying the full Hario V60 Ceramic 02 Set</td>
+      <td class="center"><span class="pill esp-no">Optional</span></td>
+    </tr>
           </tbody>
         </table>
       </div>
