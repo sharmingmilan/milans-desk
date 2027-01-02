@@ -13,7 +13,7 @@
 // The page draws whatever is in here; nothing on screen exists that is not in this file.
 window.DESK_DATA = {
   me: "P. Ass",
-  updated: "2027-01-01T08:10", // add a time when known: "2026-12-26T08:02"
+  updated: "2027-01-02T08:05", // add a time when known: "2026-12-26T08:02"
   today: { label: "Today", text: "Pay rent" },
   next: { label: "Next", when: "Sun Jan 3", what: "Timesheet" },
   // status: "stuck" | "due" | "talking" | undefined (fine)
@@ -31,8 +31,8 @@ window.DESK_DATA = {
       { name: "Insurance", tags: ["Health"] } ] },
     { name: "Home", items: [
       { name: "Ship boxes", tags: ["Focus", "Budget"], status: "talking", tag: "Talking about" },
-      { name: "Rent", tags: ["Budget"], status: "due", tag: "Due today", by: "2027-01-01" },
-      { name: "Vacuum claim", status: "due", tag: "Ecovacs needs your reply" },
+      { name: "Rent", tags: ["Budget"], status: "due", tag: "Due Jan 1, no confirmation", by: "2027-01-01" },
+      { name: "Vacuum claim", status: "due", tag: "Reply or Ecovacs closes ticket" },
       { name: "Listings", tags: ["Sites", "Budget"] },
       { name: "Budget", tags: ["Budget"] } ] },
     { name: "Health", items: [
@@ -48,7 +48,7 @@ window.DESK_DATA = {
   links: [],
   // bottom section: what is stuck, in words. `node` is the map item it belongs to.
   stuck: [
-    { title: "Job scan", detail: "Both scans + Eval CI failed again Dec 31 night", node: "Job scan" },
+    { title: "Job scan", detail: "Mass Apply scan + prepare failed Jan 2; CRM + Eval CI OK", node: "Job scan" },
     { title: "Mom's site", detail: "Netlify credits out, CI failing", node: "Billing" }
   ]
 };
